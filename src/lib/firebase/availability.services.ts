@@ -4,7 +4,6 @@ import {
   getDoc,
   getDocs,
   setDoc,
-  updateDoc,
   deleteDoc,
   query,
   where,
@@ -29,7 +28,7 @@ export async function getAllAvailability(): Promise<Availability[]> {
 }
 
 export async function updateAvailability(uid: string, data: Partial<Availability>): Promise<void> {
-  await updateDoc(doc(db, COLLECTION, uid), data as Record<string, unknown>);
+  await setDoc(doc(db, COLLECTION, uid), data as Record<string, unknown>, { merge: true });
 }
 
 export async function deleteAvailability(uid: string): Promise<void> {
