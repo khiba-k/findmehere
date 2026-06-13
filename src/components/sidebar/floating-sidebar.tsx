@@ -2,10 +2,10 @@
 
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { User, Calendar, Briefcase, Eye, ChevronRight, ChevronLeft, Menu } from 'lucide-react';
+import { User, Calendar, CalendarDays, Briefcase, Eye, ChevronRight, ChevronLeft, Menu } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { useSidebar } from '@/hooks/use-sidebar';
-import type { NavItem } from '@/types/sidebar.types';
+import type { NavItem, CompletionState } from '@/types/sidebar.types';
 import SidebarItem from './sidebar-item';
 import MobileMenu from './mobile-menu';
 
@@ -14,6 +14,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'availability', label: 'Availability', href: '/availability', Icon: Calendar },
   { id: 'services', label: 'Services', href: '/services', Icon: Briefcase },
   { id: 'published', label: 'Preview & Publish', href: '/publish', Icon: Eye },
+  { id: 'calendar', label: 'Calendar', href: '/calendar', Icon: CalendarDays, showCompletion: false },
 ];
 
 export default function FloatingSidebar() {
@@ -40,8 +41,8 @@ export default function FloatingSidebar() {
               key={item.id}
               item={item}
               isActive={pathname === item.href}
-              completed={completion[item.id]}
-              showCompletion={!isPublished}
+              completed={completion[item.id as keyof CompletionState] ?? false}
+              showCompletion={item.showCompletion !== false && !isPublished}
               expanded={expanded}
             />
           ))}

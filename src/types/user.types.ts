@@ -26,7 +26,10 @@ export interface User {
   profilePicture?: string;
   address?: string;
   meetingType: MeetingType;
-  calendarConnected: boolean;
   calendarProvider?: CalendarProvider;
+  calendarConnected?: boolean;
+  calendarAccessToken?: string;
+  calendarRefreshToken?: string;
+  calendarTokenExpiresAt?: number;
   socialLinks?: SocialLinks;
 }

@@ -16,6 +16,17 @@ export async function saveOnboardingData(uid: string, data: OnboardingData): Pro
     {
       ...rest,
       profilePicture,
+      companyName: rest.companyName ?? null,
+      address: rest.address ?? null,
+      lat: rest.lat ?? null,
+      lng: rest.lng ?? null,
+      socialLinks: {
+        instagram: rest.socialLinks?.instagram ?? null,
+        linkedin: rest.socialLinks?.linkedin ?? null,
+        twitter: rest.socialLinks?.twitter ?? null,
+        facebook: rest.socialLinks?.facebook ?? null,
+        tiktok: rest.socialLinks?.tiktok ?? null,
+      },
       isActive: true,
       updatedAt: serverTimestamp(),
     },

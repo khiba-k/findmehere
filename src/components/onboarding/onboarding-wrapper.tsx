@@ -5,12 +5,14 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import { useOnboarding } from '@/hooks/use-onboarding';
 import type { OnboardingData } from '@/types/onboarding.types';
+import dynamic from 'next/dynamic';
 import StepName from './step-name';
 import StepAvatar from './step-avatar';
 import StepBio from './step-bio';
 import StepSocial from './step-social';
 import StepSubdomain from './step-subdomain';
-import StepLocation from './step-location';
+
+const StepLocation = dynamic(() => import('./step-location'), { ssr: false });
 
 export default function OnboardingWrapper() {
   const { user, loading: authLoading } = useAuth();

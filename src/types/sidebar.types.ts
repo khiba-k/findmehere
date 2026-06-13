@@ -1,10 +1,11 @@
 import type { LucideIcon } from 'lucide-react';
 
 export interface NavItem {
-  id: 'profile' | 'availability' | 'services' | 'published';
+  id: 'profile' | 'availability' | 'services' | 'published' | 'calendar';
   label: string;
   href: string;
   Icon: LucideIcon;
+  showCompletion?: boolean;
 }
 
 export interface CompletionState {

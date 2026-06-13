@@ -5,7 +5,9 @@ import { useRouter } from 'next/navigation';
 import Holidays from 'date-holidays';
 import { useAuth } from '@/hooks/use-auth';
 import { getAvailabilityByUid, updateAvailability } from '@/lib/firebase/availability.services';
+import { getUserById, updateUser } from '@/lib/firebase/users.services';
 import type { Availability, DayConfig, DaysConfig, WeekDay } from '@/types/availability.types';
+import type { Provider } from '@/types/user.types';
 import { WEEK_DAYS, DAY_SHORT } from '@/types/availability.types';
 import DayPills from './day-pills';
 import AvailabilityForm from './availability-form';
@@ -144,6 +146,7 @@ function AvailabilityEditor({ uid }: { uid: string }) {
   });
   const [blockPublicHolidays, setBlockPublicHolidays] = useState(false);
   const [calendarSynced, setCalendarSynced] = useState(false);
+  const [authProvider, setAuthProvider] = useState<Provider | null>(null);
   const [selectedDays, setSelectedDays] = useState<WeekDay[]>([]);
   const [savingConfig, setSavingConfig] = useState(false);
   const [savingField, setSavingField] = useState<keyof Availability | null>(null);
@@ -154,14 +157,17 @@ function AvailabilityEditor({ uid }: { uid: string }) {
   const tzRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    getAvailabilityByUid(uid)
-      .then(data => {
-        if (data) {
-          setIsActive(data.isActive ?? false);
-          setDays(data.days ?? {});
-          if (data.timezone) setTimezone(data.timezone);
-          setBlockPublicHolidays(data.blockPublicHolidays ?? false);
-          setCalendarSynced(data.calendarSynced ?? false);
+    Promise.all([getAvailabilityByUid(uid), getUserById(uid)])
+      .then(([availability, firestoreUser]) => {
+        if (availability) {
+          setIsActive(availability.isActive ?? false);
+          setDays(availability.days ?? {});
+          if (availability.timezone) setTimezone(availability.timezone);
+          setBlockPublicHolidays(availability.blockPublicHolidays ?? false);
+          setCalendarSynced(availability.calendarSynced ?? false);
+        }
+        if (firestoreUser) {
+          setAuthProvider(firestoreUser.provider);
         }
       })
       .finally(() => setLoading(false));
@@ -225,18 +231,36 @@ function AvailabilityEditor({ uid }: { uid: string }) {
   }, [selectedDays, days]);
 
   async function handleToggle(
-    field: 'isActive' | 'blockPublicHolidays' | 'calendarSynced',
+    field: 'isActive' | 'blockPublicHolidays',
     value: boolean
   ) {
     if (field === 'isActive') setIsActive(value);
-    else if (field === 'blockPublicHolidays') setBlockPublicHolidays(value);
-    else setCalendarSynced(value);
+    else setBlockPublicHolidays(value);
 
     setSavingField(field);
     try {
-      const update: Partial<Availability> = {};
-      update[field] = value;
-      await updateAvailability(uid, update);
+      await updateAvailability(uid, { [field]: value });
+    } finally {
+      setSavingField(null);
+    }
+  }
+
+  async function handleCalendarSyncToggle(enable: boolean) {
+    if (enable) {
+      // Redirect to OAuth consent — callback sets calendarSynced: true
+      const provider = authProvider ?? 'google';
+      window.location.href = `/api/auth/${provider}?uid=${uid}`;
+      return;
+    }
+
+    // Disable: clear both documents
+    setCalendarSynced(false);
+    setSavingField('calendarSynced');
+    try {
+      await Promise.all([
+        updateAvailability(uid, { calendarSynced: false }),
+        updateUser(uid, { calendarConnected: false }),
+      ]);
     } finally {
       setSavingField(null);
     }
@@ -290,7 +314,7 @@ function AvailabilityEditor({ uid }: { uid: string }) {
           </div>
           <Toggle
             checked={isActive}
-            onChange={v => handleToggle('isActive', v)}
+            onChange={v => void handleToggle('isActive', v)}
             saving={savingField === 'isActive'}
           />
         </div>
@@ -445,7 +469,7 @@ function AvailabilityEditor({ uid }: { uid: string }) {
             </div>
             <Toggle
               checked={blockPublicHolidays}
-              onChange={v => handleToggle('blockPublicHolidays', v)}
+              onChange={v => void handleToggle('blockPublicHolidays', v)}
               saving={savingField === 'blockPublicHolidays'}
             />
           </div>
@@ -477,7 +501,7 @@ function AvailabilityEditor({ uid }: { uid: string }) {
             </div>
             <Toggle
               checked={calendarSynced}
-              onChange={v => handleToggle('calendarSynced', v)}
+              onChange={v => void handleCalendarSyncToggle(v)}
               saving={savingField === 'calendarSynced'}
             />
           </div>

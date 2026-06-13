@@ -79,8 +79,8 @@ export default function MobileMenu({
                     strokeWidth={isActive ? 2.5 : 2}
                   />
                   {showCompletion && completed && (
-                    <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-green-400 border-[1.5px] border-[#E0F2FE] flex items-center justify-center">
-                      <Check className="w-2 h-2 text-[#1A1A2E]" strokeWidth={3.5} />
+                    <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-green-400 border border-[#E0F2FE] flex items-center justify-center">
+                      <Check className="w-1.5 h-1.5 text-white" strokeWidth={4} />
                     </span>
                   )}
                 </div>

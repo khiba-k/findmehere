@@ -24,6 +24,7 @@ export function useOnboarding(uid: string) {
     try {
       await saveOnboardingData(uid, finalData as OnboardingData);
     } catch (e) {
+      console.log('*********Error saving onboarding data:', e);
       setSaveError('Something went wrong. Please try again.');
       throw e;
     } finally {
