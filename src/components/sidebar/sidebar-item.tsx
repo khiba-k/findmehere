@@ -25,8 +25,8 @@ export default function SidebarItem({
     <div className="relative group">
       <Link
         href={href}
-        className={`flex items-center gap-3 rounded-2xl transition-colors ${
-          expanded ? 'px-3 py-2.5' : 'p-2.5 justify-center'
+        className={`flex items-center rounded-2xl transition-colors ${
+          expanded ? 'gap-3 px-3 py-2.5' : 'p-2.5 justify-center'
         } hover:bg-[#1A1A2E]/5`}
       >
         {/* icon + completion badge */}

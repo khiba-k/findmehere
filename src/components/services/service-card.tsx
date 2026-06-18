@@ -28,7 +28,7 @@ export default function ServiceCard({ service, onEdit, onDelete, deleting }: Ser
   const [confirming, setConfirming] = useState(false);
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-5 flex flex-col gap-3 hover:border-[#E0F2FE] transition-colors">
+    <div className="bg-gray-50/60 rounded-2xl border border-gray-100 p-5 flex flex-col gap-3 transition-colors">
       {/* Top row: name + price */}
       <div className="flex items-start justify-between gap-3">
         <p className="text-[15px] font-semibold text-[#1A1A2E] leading-snug">{service.name}</p>
@@ -51,7 +51,7 @@ export default function ServiceCard({ service, onEdit, onDelete, deleting }: Ser
       </p>
 
       {/* Actions */}
-      <div className="flex items-center justify-between pt-2 border-t border-gray-50">
+      <div className="flex items-center justify-between pt-2 border-t border-gray-100">
         <button
           type="button"
           onClick={onEdit}

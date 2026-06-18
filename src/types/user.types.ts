@@ -25,6 +25,9 @@ export interface User {
   bio?: string;
   profilePicture?: string;
   address?: string;
+  lat?: number;
+  lng?: number;
+  showLocation?: boolean;
   meetingType: MeetingType;
   calendarProvider?: CalendarProvider;
   calendarConnected?: boolean;

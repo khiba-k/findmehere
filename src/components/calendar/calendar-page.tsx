@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { useCalendar } from '@/hooks/use-calendar';
+import PageHeader from '@/components/layout/page-header';
 import CalendarView from './calendar-view';
 import BookingDetailModal from './booking-detail-modal';
 import type { Booking } from '@/types/booking.types';
@@ -24,13 +25,11 @@ export default function CalendarPage() {
 
   return (
     <div className="min-h-screen bg-white">
+      <PageHeader
+        title="Calendar"
+        subtitle="Your schedule and upcoming bookings"
+      />
       <div className="max-w-6xl mx-auto px-6 py-8 lg:pl-28 lg:max-w-4xl">
-        {/* Header */}
-        <div className="mb-6">
-          <h1 className="text-2xl font-bold text-[#1A1A2E]">Calendar</h1>
-          <p className="text-sm text-[#1A1A2E]/50 mt-1">Your schedule and upcoming bookings</p>
-        </div>
-
         {/* Legend */}
         <div className="flex flex-wrap items-center gap-5 mb-6">
           <div className="flex items-center gap-2">

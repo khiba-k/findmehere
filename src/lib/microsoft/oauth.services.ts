@@ -6,7 +6,7 @@ export function buildMicrosoftAuthUrl(state: string): string {
     client_id: process.env.MICROSOFT_CLIENT_ID ?? '',
     redirect_uri: process.env.MICROSOFT_REDIRECT_URI ?? '',
     response_type: 'code',
-    scope: 'Calendars.Read offline_access',
+    scope: 'Calendars.ReadWrite offline_access',
     prompt: 'consent',
     state,
   });

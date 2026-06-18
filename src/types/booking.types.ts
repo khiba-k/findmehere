@@ -1,5 +1,5 @@
 export type BookingMeetingType = 'inperson' | 'virtual';
-export type BookingStatus = 'pending' | 'confirmed' | 'declined' | 'expired';
+export type BookingStatus = 'pending' | 'confirmed' | 'declined' | 'cancelled' | 'expired';
 
 export interface Booking {
   bookingId: string;

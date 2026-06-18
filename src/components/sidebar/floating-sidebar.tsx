@@ -2,20 +2,26 @@
 
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { User, Calendar, CalendarDays, Briefcase, Eye, ChevronRight, ChevronLeft, Menu } from 'lucide-react';
+import { User, Clock, CalendarDays, Briefcase, Eye, Handshake, ChevronRight, ChevronLeft, Menu } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { useSidebar } from '@/hooks/use-sidebar';
 import type { NavItem, CompletionState } from '@/types/sidebar.types';
 import SidebarItem from './sidebar-item';
 import MobileMenu from './mobile-menu';
 
-const NAV_ITEMS: NavItem[] = [
+const PRIMARY_NAV_ITEMS: NavItem[] = [
   { id: 'profile', label: 'Profile', href: '/profile', Icon: User },
-  { id: 'availability', label: 'Availability', href: '/availability', Icon: Calendar },
+  { id: 'availability', label: 'Availability', href: '/availability', Icon: Clock },
   { id: 'services', label: 'Services', href: '/services', Icon: Briefcase },
-  { id: 'published', label: 'Preview & Publish', href: '/publish', Icon: Eye },
-  { id: 'calendar', label: 'Calendar', href: '/calendar', Icon: CalendarDays, showCompletion: false },
+  { id: 'published', label: 'Preview & Publish', href: '/preview', Icon: Eye },
 ];
+
+const SECONDARY_NAV_ITEMS: NavItem[] = [
+  { id: 'calendar', label: 'Calendar', href: '/calendar', Icon: CalendarDays, showCompletion: false },
+  { id: 'bookings', label: 'Bookings', href: '/bookings', Icon: Handshake, showCompletion: false },
+];
+
+const NAV_ITEMS: NavItem[] = [...PRIMARY_NAV_ITEMS, ...SECONDARY_NAV_ITEMS];
 
 export default function FloatingSidebar() {
   const { user } = useAuth();
@@ -36,13 +42,27 @@ export default function FloatingSidebar() {
         }`}
       >
         <nav className="flex flex-col gap-1">
-          {NAV_ITEMS.map(item => (
+          {PRIMARY_NAV_ITEMS.map(item => (
             <SidebarItem
               key={item.id}
               item={item}
               isActive={pathname === item.href}
               completed={completion[item.id as keyof CompletionState] ?? false}
-              showCompletion={item.showCompletion !== false && !isPublished}
+              showCompletion={item.id === 'published' ? true : item.showCompletion !== false && !isPublished}
+              expanded={expanded}
+            />
+          ))}
+
+          {/* separator */}
+          <div className="my-2 mx-1 h-px bg-[#1A1A2E]/10" />
+
+          {SECONDARY_NAV_ITEMS.map(item => (
+            <SidebarItem
+              key={item.id}
+              item={item}
+              isActive={pathname === item.href}
+              completed={completion[item.id as keyof CompletionState] ?? false}
+              showCompletion={item.id === 'published' ? true : item.showCompletion !== false && !isPublished}
               expanded={expanded}
             />
           ))}

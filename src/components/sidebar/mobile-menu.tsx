@@ -62,7 +62,7 @@ export default function MobileMenu({
           {items.map(({ id, label, href, Icon }) => {
             const isActive = pathname === href;
             const completed = completion[id as keyof CompletionState];
-            const showCompletion = !isPublished;
+            const showCompletion = id === 'published' ? true : !isPublished;
 
             return (
               <Link

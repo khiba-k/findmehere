@@ -11,6 +11,7 @@ import {
   deleteService,
 } from '@/lib/firebase/services.services';
 import type { Service, ServiceFormData } from '@/types/service.types';
+import PageHeader from '@/components/layout/page-header';
 import ServiceCard from './service-card';
 import ServiceForm from './service-form';
 
@@ -110,14 +111,10 @@ function ServicesEditor({ uid }: { uid: string }) {
   return (
     <div className="min-h-screen bg-white">
       {/* Header */}
-      <header className="px-5 pt-8 pb-5 border-b border-gray-100">
-        <div className="max-w-2xl mx-auto flex items-center justify-between">
-          <div>
-            <h1 className="text-[26px] font-bold text-[#1A1A2E]">Services</h1>
-            <p className="text-[13px] text-gray-400 mt-1">
-              What do you offer, and at what price?
-            </p>
-          </div>
+      <PageHeader
+        title="Services"
+        subtitle="What do you offer, and at what price?"
+        actions={
           <button
             type="button"
             onClick={openAdd}
@@ -125,8 +122,8 @@ function ServicesEditor({ uid }: { uid: string }) {
           >
             + Add service
           </button>
-        </div>
-      </header>
+        }
+      />
 
       {/* Services list */}
       <main className="px-5 py-6 max-w-2xl mx-auto">

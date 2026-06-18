@@ -1,7 +1,7 @@
 import type { LucideIcon } from 'lucide-react';
 
 export interface NavItem {
-  id: 'profile' | 'availability' | 'services' | 'published' | 'calendar';
+  id: 'profile' | 'availability' | 'services' | 'published' | 'calendar' | 'bookings';
   label: string;
   href: string;
   Icon: LucideIcon;

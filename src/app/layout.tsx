@@ -1,7 +1,6 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
-import FloatingSidebar from "@/components/sidebar/floating-sidebar";
 
 // Google font
 const jakarta = Plus_Jakarta_Sans({
@@ -33,9 +32,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="scroll-smooth">
       <body className={`${jakarta.variable} ${clash.variable} font-jakarta antialiased`}>
-        <FloatingSidebar />
         {children}
       </body>
     </html>

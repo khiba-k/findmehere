@@ -13,7 +13,7 @@ import { auth, db } from './config';
 
 export async function signInWithGoogle(): Promise<UserCredential> {
   const provider = new GoogleAuthProvider();
-  provider.addScope('https://www.googleapis.com/auth/calendar.readonly');
+  provider.addScope('https://www.googleapis.com/auth/calendar');
   provider.setCustomParameters({
     access_type: 'offline',
     prompt: 'consent',
