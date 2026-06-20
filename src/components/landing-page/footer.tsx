@@ -31,6 +31,7 @@ const navLinks = [
   { label: "Features", href: "#features" },
   { label: "Pricing", href: "#pricing" },
   { label: "Who it's for", href: "#who-its-for" },
+  { label: "Contact", href: "#contact" },
 ];
 
 const socials = [

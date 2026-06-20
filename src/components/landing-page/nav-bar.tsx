@@ -6,19 +6,25 @@ export default function Navbar() {
       {/* Logo */}
       <div className="flex items-center gap-2 font-clash text-[22px] font-bold text-[#1A1A2E]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/findmehere-logo.png" alt="" className="w-8 h-8 object-contain" />
+        <img src="/images/findmehere-logo.png" alt="" className="w-10 h-10 object-contain" />
         FindMeHere
       </div>
 
       {/* Links */}
       <ul className="hidden md:flex gap-8 list-none">
-        {["How it works", "Features", "Pricing", "Who it's for"].map((item) => (
-          <li key={item}>
+        {[
+          { label: "How it works", href: "#how-it-works" },
+          { label: "Features", href: "#features" },
+          { label: "Pricing", href: "#pricing" },
+          { label: "Who it's for", href: "#who-its-for" },
+          { label: "Contact", href: "#contact" },
+        ].map(({ label, href }) => (
+          <li key={label}>
             <a
-              href={`#${item.toLowerCase().replace(/\s+/g, "-")}`}
+              href={href}
               className="text-sm font-medium text-gray-500 hover:text-[#1A1A2E] transition-colors no-underline"
             >
-              {item}
+              {label}
             </a>
           </li>
         ))}

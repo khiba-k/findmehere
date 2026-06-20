@@ -1,4 +1,5 @@
 import CTASection from "./cta-section";
+import ContactSection from "./contact-section";
 import Features from "./features";
 import Footer from "./footer";
 import Hero from "./hero";
@@ -20,6 +21,7 @@ export default function LandingPage() {
       <Pricing />
       <WhoItsFor />
       <CTASection />
+      <ContactSection />
       <Footer />
     </main>
   );

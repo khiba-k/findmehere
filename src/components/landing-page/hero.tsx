@@ -62,7 +62,7 @@ export default function Hero() {
             Get Your Page →
           </button>
           <a href="https://khiba.findmehere.co.za" target="_blank" rel="noopener noreferrer" className="px-7 py-3.5 rounded-xl text-[15px] font-semibold bg-[#FEF3DC] text-[#1A1A2E] border border-[#F5A623] cursor-pointer hover:bg-[#F5A623] hover:text-white hover:-translate-y-0.5 transition-all">
-            See an example ↗
+            See an example
           </a>
         </div>
 
