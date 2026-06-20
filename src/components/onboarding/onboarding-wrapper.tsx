@@ -56,7 +56,7 @@ function OnboardingFlow({ uid }: { uid: string }) {
   function handleNext(stepData: Partial<OnboardingData>) {
     if (isLast) {
       submit(stepData)
-        .then(() => router.push('/dashboard'))
+        .then(() => router.push('/profile'))
         .catch(() => {
           // saveError is set inside the hook
         });

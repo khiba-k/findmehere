@@ -24,7 +24,7 @@ export default function CTASection() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="yourname or company name"
-            className="flex-1 px-4 py-3.5 rounded-xl border-none text-[14px] font-medium text-[#1A1A2E] outline-none placeholder:text-gray-400"
+            className="flex-1 px-4 py-3.5 rounded-xl border-2 border-white/40 bg-white text-[14px] font-medium text-[#1A1A2E] outline-none placeholder:text-gray-400 focus:border-white transition-colors"
           />
           <button className="bg-[#1A1A2E] text-white px-6 py-3.5 rounded-xl text-[14px] font-bold border-none cursor-pointer hover:bg-black whitespace-nowrap transition-colors">
             Claim your page →

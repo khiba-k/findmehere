@@ -3,14 +3,12 @@ import { NextRequest, NextResponse } from 'next/server';
 const MAIN_DOMAIN = process.env.NEXT_PUBLIC_MAIN_DOMAIN ?? 'localhost:3000';
 const RESERVED_SUBDOMAINS = ['www', 'app', 'api'];
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith('/api/')) {
     return NextResponse.next();
   }
 
   const hostname = request.headers.get('host') ?? '';
-  console.log('[middleware] hostname:', hostname);
-  console.log('[middleware] MAIN_DOMAIN:', MAIN_DOMAIN);
   const url = request.nextUrl.clone();
 
   // Extract subdomain

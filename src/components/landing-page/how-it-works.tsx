@@ -8,16 +8,28 @@ const steps = [
   {
     num: "2",
     color: "bg-[#FEF3DC] text-[#B87800]",
-    title: "Set your availability & build your page",
-    desc: "Add your name, photo, what you do, your services, and the hours you're available. Takes 10 minutes.",
+    title: "Build your profile",
+    desc: "Add your name, photo, and a short bio so clients know exactly who they're booking with.",
   },
   {
     num: "3",
     color: "bg-[#EDE8F8] text-[#7C5CBF]",
-    title: "Share your link with the world",
+    title: "Set your availability",
+    desc: "Pick the days and hours you're open for bookings. We handle the rest.",
+  },
+  {
+    num: "4",
+    color: "bg-[#FFE8EF] text-[#CC0050]",
+    title: "List your services",
+    desc: "Add the services you offer with durations and pricing so clients know what to book.",
+  },
+  {
+    num: "5",
+    color: "bg-[#F0F0FF] text-[#4B4BB0]",
+    title: "Share your link",
     desc: (
       <>
-        Put <strong>yourname.findmehere.co.za</strong> in your email signature,
+        Drop <strong>yourname.findmehere.co.za</strong> in your email signature,
         WhatsApp bio, or business card. Done.
       </>
     ),
@@ -32,14 +44,14 @@ export default function HowItWorks() {
           How it works
         </span>
         <h2 className="font-clash text-[clamp(28px,3.5vw,44px)] font-bold text-[#1A1A2E] mb-3.5">
-          Up and running in 3 steps
+          Up and running in 5 steps
         </h2>
         <p className="text-[16px] text-gray-500 leading-relaxed max-w-[520px] mx-auto">
           No developers. No designers. No waiting. Just sign up and share your link.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
         {steps.map((step) => (
           <div
             key={step.num}

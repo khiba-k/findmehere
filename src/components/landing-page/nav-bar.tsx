@@ -5,7 +5,8 @@ export default function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 px-[5%] h-[68px] flex items-center justify-between">
       {/* Logo */}
       <div className="flex items-center gap-2 font-clash text-[22px] font-bold text-[#1A1A2E]">
-        <span className="w-2.5 h-2.5 rounded-full bg-[#0BBFB0] inline-block" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/findmehere-logo.png" alt="" className="w-8 h-8 object-contain" />
         FindMeHere
       </div>
 

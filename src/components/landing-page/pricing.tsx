@@ -5,7 +5,6 @@ const pricingFeatures = [
   "Profile, services & pricing section",
   "Contact form included",
   "Email confirmations for you & your client",
-  "Mobile-optimised page",
 ];
 
 export default function Pricing() {
@@ -29,7 +28,7 @@ export default function Pricing() {
         </span>
 
         <div className="font-clash text-[56px] font-bold text-[#1A1A2E] mt-4 mb-1 leading-none">
-          R300<span className="text-[20px] text-gray-400 font-normal">/mo</span>
+          R280<span className="text-[20px] text-gray-400 font-normal">/mo</span>
         </div>
         <p className="text-[14px] text-gray-400 mb-7">
           Billed monthly. Cancel anytime.

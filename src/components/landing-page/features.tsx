@@ -7,12 +7,12 @@ const features = [
   {
     icon: "🔗",
     title: "Your own subdomain",
-    desc: "yourname.findmehere.co.za — looks like yours, not like a tool you're renting.",
+    desc: "yourname.findmehere.co.za — a real web address that's yours, not a generic booking link.",
   },
   {
-    icon: "👤",
-    title: "Professional profile",
-    desc: "Photo, bio, services, and pricing. A proper first impression before someone even books.",
+    icon: "🌐",
+    title: "Your own mini-website",
+    desc: "A full public page with your photo, bio, services, and pricing. No developer needed.",
   },
   {
     icon: "✉️",
@@ -25,9 +25,9 @@ const features = [
     desc: "Both you and your client get a confirmation email the moment a booking is made.",
   },
   {
-    icon: "📱",
-    title: "Looks great on mobile",
-    desc: "Most people will open your link on their phone. It's built for that from the ground up.",
+    icon: "🗓️",
+    title: "Appointment management",
+    desc: "Confirm, decline, and track all your bookings in one place. Stay on top of your schedule.",
   },
 ];
 
@@ -42,7 +42,7 @@ export default function Features() {
           Everything you need. <br /> Nothing you don't.
         </h2>
         <p className="text-[16px] text-white/50 leading-relaxed max-w-[520px] mx-auto">
-          R300/month. No setup fees. No hidden charges. Cancel anytime.
+          R280/month. No setup fees. No hidden charges. Cancel anytime.
         </p>
       </div>
 
