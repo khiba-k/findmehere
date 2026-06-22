@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { collection, doc, getDoc, getDocs, query, where, limit } from 'firebase/firestore';
 import { db } from '@/lib/firebase/config';
 import type { CompletionState } from '@/types/sidebar.types';
@@ -11,6 +12,7 @@ const DEFAULT: CompletionState = {
 };
 
 export function useSidebar(uid: string | null) {
+  const pathname = usePathname();
   const [expanded, setExpanded] = useState(false);
   const [completion, setCompletion] = useState<CompletionState>(DEFAULT);
   const [loading, setLoading] = useState(true);
@@ -47,7 +49,7 @@ export function useSidebar(uid: string | null) {
     }
 
     fetchCompletion();
-  }, [uid]);
+  }, [uid, pathname]);
 
   return {
     expanded,

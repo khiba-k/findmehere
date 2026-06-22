@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { User, Clock, CalendarDays, Briefcase, Eye, Handshake, ChevronRight, ChevronLeft, Menu } from 'lucide-react';
+import { User, Clock, CalendarDays, Briefcase, Eye, Handshake, Users, ChevronRight, ChevronLeft, Menu } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 import { useSidebar } from '@/hooks/use-sidebar';
 import type { NavItem, CompletionState } from '@/types/sidebar.types';
@@ -19,6 +19,7 @@ const PRIMARY_NAV_ITEMS: NavItem[] = [
 const SECONDARY_NAV_ITEMS: NavItem[] = [
   { id: 'calendar', label: 'Calendar', href: '/calendar', Icon: CalendarDays, showCompletion: false },
   { id: 'bookings', label: 'Bookings', href: '/bookings', Icon: Handshake, showCompletion: false },
+  { id: 'clients', label: 'Clients', href: '/clients', Icon: Users, showCompletion: false },
 ];
 
 const NAV_ITEMS: NavItem[] = [...PRIMARY_NAV_ITEMS, ...SECONDARY_NAV_ITEMS];

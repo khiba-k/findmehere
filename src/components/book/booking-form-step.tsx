@@ -74,6 +74,12 @@ export default function BookingFormStep({ user, service, date, slot, onConfirm, 
         createdAt: new Date(),
       });
 
+      fetch('/api/bookings/notify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ bookingId }),
+      }).catch(err => console.error('[booking] notify failed:', err));
+
       onConfirm(email.trim());
     } catch {
       setError('Something went wrong. Please try again.');

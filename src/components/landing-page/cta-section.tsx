@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 
 export default function CTASection() {
   const [name, setName] = useState("");
@@ -26,9 +27,9 @@ export default function CTASection() {
             placeholder="yourname or company name"
             className="flex-1 px-4 py-3.5 rounded-xl border-2 border-white/40 bg-white text-[14px] font-medium text-[#1A1A2E] outline-none placeholder:text-gray-400 focus:border-white transition-colors"
           />
-          <button className="bg-[#1A1A2E] text-white px-6 py-3.5 rounded-xl text-[14px] font-bold border-none cursor-pointer hover:bg-black whitespace-nowrap transition-colors">
+          <Link href="/auth" className="bg-[#1A1A2E] text-white px-6 py-3.5 rounded-xl text-[14px] font-bold hover:bg-black whitespace-nowrap transition-colors no-underline">
             Claim your page →
-          </button>
+          </Link>
         </div>
 
         {name && (

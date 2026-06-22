@@ -7,6 +7,8 @@ const pricingFeatures = [
   "Email confirmations for you & your client",
 ];
 
+import Link from "next/link";
+
 export default function Pricing() {
   return (
     <section id="pricing" className="bg-gray-50 px-[5%] py-[90px]">
@@ -45,9 +47,9 @@ export default function Pricing() {
           ))}
         </ul>
 
-        <button className="w-full py-3.5 rounded-xl text-[15px] font-semibold bg-[#0BBFB0] text-white border-none cursor-pointer hover:bg-[#089088] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(11,191,176,0.35)] transition-all">
+        <Link href="/auth" className="block w-full py-3.5 rounded-xl text-[15px] font-semibold bg-[#0BBFB0] text-white text-center hover:bg-[#089088] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(11,191,176,0.35)] transition-all no-underline">
           Get started today →
-        </button>
+        </Link>
       </div>
     </section>
   );

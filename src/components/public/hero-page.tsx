@@ -278,7 +278,7 @@ export default function HeroPage({ user, availability, services = [], isPreview 
       )}
 
       {/* ── Contact form ──────────────────────────────────────────────── */}
-      <ContactSection isPreview={isPreview} />
+      <ContactSection ownerUid={user.uid} ownerName={user.displayName} isPreview={isPreview} />
 
       {/* ── Branding footer ──────────────────────────────────────────── */}
       <div className="flex items-center justify-center gap-1.5 py-8 bg-white">

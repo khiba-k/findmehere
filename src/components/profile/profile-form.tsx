@@ -255,7 +255,7 @@ export default function ProfileForm({ uid, user }: Props) {
                 type="button"
                 onClick={handleSave}
                 disabled={saving || !isDirty}
-                className="flex-1 py-3.5 rounded-xl bg-[#FF0064] text-white text-[14px] font-semibold hover:opacity-90 transition-opacity disabled:opacity-30 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="flex-1 py-3.5 rounded-xl bg-[#FF0064] text-white text-[14px] font-semibold hover:opacity-90 transition-opacity disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {saving && <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />}
                 {saving ? 'Saving…' : 'Save changes'}
@@ -264,7 +264,7 @@ export default function ProfileForm({ uid, user }: Props) {
                 type="button"
                 onClick={handleDiscard}
                 disabled={saving || !isDirty}
-                className="px-5 py-3.5 rounded-xl border border-gray-200 text-gray-400 text-[14px] font-medium hover:border-gray-300 hover:text-[#1A1A2E] transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                className="px-5 py-3.5 rounded-xl border border-gray-200 text-gray-400 text-[14px] font-medium hover:border-gray-300 hover:text-[#1A1A2E] transition-colors disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 Discard
               </button>

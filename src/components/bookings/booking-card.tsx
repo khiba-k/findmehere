@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { MapPin, Video, ExternalLink, Copy, Check } from 'lucide-react';
+import { MapPin, Video, ExternalLink, Copy, Check, Mail, Phone } from 'lucide-react';
 import type { Booking } from '@/types/booking.types';
 import type { DisplayStatus } from '@/lib/booking-status';
 
@@ -126,7 +126,21 @@ export default function BookingCard({ booking, displayStatus, serviceName, owner
       </div>
 
       {/* Service name */}
-      <p className="text-[13px] text-[#1A1A2E]/55 mb-2.5">{serviceName}</p>
+      <p className="text-[13px] text-[#1A1A2E]/55 mb-1.5">{serviceName}</p>
+
+      {/* Booker contact */}
+      <div className="flex flex-wrap gap-x-4 gap-y-1 mb-2.5">
+        <a href={`mailto:${booking.bookerEmail}`} className="flex items-center gap-1 text-[12px] text-[#1A1A2E]/40 hover:text-[#FF0064] transition-colors no-underline">
+          <Mail className="w-3 h-3 shrink-0" />
+          {booking.bookerEmail}
+        </a>
+        {booking.bookerPhone && (
+          <a href={`tel:${booking.bookerPhone}`} className="flex items-center gap-1 text-[12px] text-[#1A1A2E]/40 hover:text-[#FF0064] transition-colors no-underline">
+            <Phone className="w-3 h-3 shrink-0" />
+            {booking.bookerPhone}
+          </a>
+        )}
+      </div>
 
       {/* Date + time + meeting type */}
       <div className="flex items-center gap-3 text-[12px] text-[#1A1A2E]/40 mb-1">

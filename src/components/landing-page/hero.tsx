@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 // Type the state values
 type SlotState = "taken" | "open" | "selected";
 
@@ -58,9 +60,9 @@ export default function Hero() {
 
         {/* Buttons */}
         <div className="flex gap-3.5 flex-wrap mb-11">
-          <button className="px-7 py-3.5 rounded-xl text-[15px] font-semibold bg-[#0BBFB0] text-white border-none cursor-pointer hover:bg-[#089088] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(11,191,176,0.35)] transition-all">
+          <Link href="/auth" className="px-7 py-3.5 rounded-xl text-[15px] font-semibold bg-[#0BBFB0] text-white hover:bg-[#089088] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(11,191,176,0.35)] transition-all no-underline">
             Get Your Page →
-          </button>
+          </Link>
           <a href="https://khiba.findmehere.co.za" target="_blank" rel="noopener noreferrer" className="px-7 py-3.5 rounded-xl text-[15px] font-semibold bg-[#FEF3DC] text-[#1A1A2E] border border-[#F5A623] cursor-pointer hover:bg-[#F5A623] hover:text-white hover:-translate-y-0.5 transition-all">
             See an example
           </a>

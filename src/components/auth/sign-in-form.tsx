@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { signInWithGoogle, signInWithMicrosoft } from '@/lib/firebase/auth.services';
+import { useAuth } from '@/hooks/use-auth';
 
 function GoogleIcon() {
   return (
@@ -58,6 +59,7 @@ function Spinner() {
 
 export default function SignInForm() {
   const router = useRouter();
+  const { user, loading } = useAuth();
   const [googleLoading, setGoogleLoading] = useState(false);
   const [microsoftLoading, setMicrosoftLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -86,7 +88,13 @@ export default function SignInForm() {
     }
   }
 
+  useEffect(() => {
+    if (!loading && user) router.replace('/availability');
+  }, [loading, user, router]);
+
   const busy = googleLoading || microsoftLoading;
+
+  if (loading || user) return null;
 
   return (
     <div className="min-h-screen bg-brand-sky flex items-center justify-center px-4">
@@ -94,7 +102,8 @@ export default function SignInForm() {
 
         {/* Wordmark */}
         <div className="flex items-center gap-1.5 mb-3">
-          <span className="w-2.5 h-2.5 rounded-full bg-brand-accent" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/findmehere-logo.png" alt="" className="w-8 h-8 object-contain" />
           <span className="font-clash text-[22px] font-bold tracking-tight text-brand-ink">
             FindMeHere
           </span>
@@ -137,8 +146,6 @@ export default function SignInForm() {
         {/* Fine print */}
         <p className="mt-8 text-[11px] text-gray-400 text-center leading-relaxed">
           By continuing, you agree to our{' '}
-          <span className="underline underline-offset-2 cursor-pointer">Terms</span>
-          {' '}and{' '}
           <span className="underline underline-offset-2 cursor-pointer">Privacy Policy</span>.
         </p>
       </div>

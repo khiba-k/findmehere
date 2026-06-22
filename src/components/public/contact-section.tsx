@@ -4,17 +4,38 @@ import { useState } from 'react';
 import { Send } from 'lucide-react';
 
 interface Props {
+  ownerUid: string;
+  ownerName: string;
   isPreview?: boolean;
 }
 
-// UI only for now — not wired up to send anything yet.
-export default function ContactSection({ isPreview = false }: Props) {
+export default function ContactSection({ ownerUid, ownerName, isPreview = false }: Props) {
+  const [senderName, setSenderName] = useState('');
+  const [senderEmail, setSenderEmail] = useState('');
   const [subject, setSubject] = useState('');
-  const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (isPreview) return;
+    setError('');
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/contact/user', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ownerUid, senderName, senderEmail, subject, message }),
+      });
+      if (!res.ok) throw new Error('Failed');
+      setSent(true);
+    } catch {
+      setError('Something went wrong. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   const inputClass =
@@ -32,61 +53,85 @@ export default function ContactSection({ isPreview = false }: Props) {
           </h2>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          <div>
-            <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
-              Subject
-            </label>
-            <input
-              type="text"
-              required
-              disabled={isPreview}
-              value={subject}
-              onChange={e => setSubject(e.target.value)}
-              placeholder="What's this about?"
-              className={inputClass}
-            />
+        {sent ? (
+          <div className="text-center py-8">
+            <p className="text-[16px] font-semibold text-[#1A1A2E] mb-1">Message sent!</p>
+            <p className="text-[14px] text-[#1A1A2E]/50">{ownerName} will get back to you soon.</p>
           </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <div>
+              <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
+                Your name
+              </label>
+              <input
+                type="text"
+                required
+                disabled={isPreview}
+                value={senderName}
+                onChange={e => setSenderName(e.target.value)}
+                placeholder="Jane Smith"
+                className={inputClass}
+              />
+            </div>
 
-          <div>
-            <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
-              Email
-            </label>
-            <input
-              type="email"
-              required
-              disabled={isPreview}
-              value={email}
-              onChange={e => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              className={inputClass}
-            />
-          </div>
+            <div>
+              <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
+                Email
+              </label>
+              <input
+                type="email"
+                required
+                disabled={isPreview}
+                value={senderEmail}
+                onChange={e => setSenderEmail(e.target.value)}
+                placeholder="you@example.com"
+                className={inputClass}
+              />
+            </div>
 
-          <div>
-            <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
-              Message
-            </label>
-            <textarea
-              required
-              disabled={isPreview}
-              rows={3}
-              value={message}
-              onChange={e => setMessage(e.target.value)}
-              placeholder="Write your message…"
-              className={`${inputClass} resize-none`}
-            />
-          </div>
+            <div>
+              <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
+                Subject
+              </label>
+              <input
+                type="text"
+                required
+                disabled={isPreview}
+                value={subject}
+                onChange={e => setSubject(e.target.value)}
+                placeholder="What's this about?"
+                className={inputClass}
+              />
+            </div>
 
-          <button
-            type="submit"
-            disabled={isPreview}
-            className="mt-2 w-full py-3.5 rounded-2xl bg-[#FF0064] text-white text-[14px] font-semibold hover:opacity-90 transition-opacity shadow-lg flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            <Send className="w-4 h-4" />
-            Send message
-          </button>
-        </form>
+            <div>
+              <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
+                Message
+              </label>
+              <textarea
+                required
+                disabled={isPreview}
+                rows={3}
+                value={message}
+                onChange={e => setMessage(e.target.value)}
+                placeholder="Write your message…"
+                className={`${inputClass} resize-none`}
+              />
+            </div>
+
+            {error && <p className="text-[12px] text-red-500">{error}</p>}
+
+            <button
+              type="submit"
+              disabled={isPreview || submitting}
+              className="mt-2 w-full py-3.5 rounded-2xl bg-[#FF0064] text-white text-[14px] font-semibold hover:opacity-90 transition-opacity shadow-lg flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <Send className="w-4 h-4" />
+              {submitting ? 'Sending…' : 'Send message'}
+            </button>
+          </form>
+        )}
       </div>
     </section>
   );

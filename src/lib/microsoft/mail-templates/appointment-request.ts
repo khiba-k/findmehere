@@ -61,7 +61,6 @@ export function buildAppointmentRequestEmail(p: Params): { subject: string; html
           </td>
         </tr>
 
-        ${footer()}
       </table>
     </td></tr>
   </table>
@@ -75,13 +74,5 @@ function row(label: string, value: string): string {
   return `<tr>
     <td style="padding:5px 0;font-size:12px;font-weight:600;color:#1A1A2E;opacity:0.45;width:90px;vertical-align:top;">${label}</td>
     <td style="padding:5px 0;font-size:13px;color:#1A1A2E;font-weight:500;">${value}</td>
-  </tr>`;
-}
-
-function footer(): string {
-  return `<tr>
-    <td style="background:#f9f9f9;padding:20px 32px;text-align:center;border-top:1px solid #f0f0f0;">
-      <p style="margin:0;font-size:11px;color:#9ca3af;">Sent via <strong style="color:#1A1A2E;">FindMeHere</strong> · You're receiving this because someone booked through your public page.</p>
-    </td>
   </tr>`;
 }

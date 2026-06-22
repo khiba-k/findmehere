@@ -24,6 +24,7 @@ export async function signInWithGoogle(): Promise<UserCredential> {
   await setDoc(
     doc(db, 'users', result.user.uid),
     {
+      email: result.user.email,
       accessToken: credential?.accessToken ?? '',
       refreshToken: result.user.refreshToken,
       provider: 'google',
@@ -44,6 +45,7 @@ export async function signInWithMicrosoft(): Promise<UserCredential> {
   await setDoc(
     doc(db, 'users', result.user.uid),
     {
+      email: result.user.email,
       accessToken: credential?.accessToken ?? '',
       refreshToken: result.user.refreshToken,
       provider: 'microsoft',

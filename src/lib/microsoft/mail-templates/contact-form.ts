@@ -53,7 +53,6 @@ export function buildContactFormEmail(p: Params): { subject: string; html: strin
           </td>
         </tr>
 
-        ${footer()}
       </table>
     </td></tr>
   </table>
@@ -61,12 +60,4 @@ export function buildContactFormEmail(p: Params): { subject: string; html: strin
 </html>`;
 
   return { subject: emailSubject, html };
-}
-
-function footer(): string {
-  return `<tr>
-    <td style="background:#f9f9f9;padding:20px 32px;text-align:center;border-top:1px solid #f0f0f0;">
-      <p style="margin:0;font-size:11px;color:#9ca3af;">Sent via <strong style="color:#1A1A2E;">FindMeHere</strong> · Someone submitted this through the contact form on your public page.</p>
-    </td>
-  </tr>`;
 }

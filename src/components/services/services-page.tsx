@@ -157,7 +157,7 @@ function ServicesEditor({ uid }: { uid: string }) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="flex flex-col gap-3">
             {services.map(service => (
               <ServiceCard
                 key={service.serviceId}

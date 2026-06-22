@@ -41,7 +41,7 @@ export default function PageHeader({
         <div className="flex items-center gap-3 min-w-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/findmehere-pink.png"
+            src="/images/findmehere-logo.png"
             alt="FindMeHere"
             className="w-12 h-12 shrink-0 object-contain"
           />

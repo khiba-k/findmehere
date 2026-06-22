@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import { doc, getDoc } from 'firebase/firestore';
-import { Calendar } from 'lucide-react';
+import { Calendar, X } from 'lucide-react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import { db } from '@/lib/firebase/config';
 import { useAuth } from '@/hooks/use-auth';
 import { getBookingsByOwner } from '@/lib/firebase/bookings.services';
@@ -26,6 +28,10 @@ const EMPTY_MESSAGES: Partial<Record<FilterOption, string>> & { all: string } = 
 
 export default function BookingsPage() {
   const { user } = useAuth();
+  const searchParams = useSearchParams();
+  const emailFilter = searchParams.get('email');
+  const serviceFilter = searchParams.get('service');
+
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [serviceNames, setServiceNames] = useState<Map<string, string>>(new Map());
   const [filter, setFilter] = useState<FilterOption>('all');
@@ -39,7 +45,6 @@ export default function BookingsPage() {
       .then(async results => {
         setBookings(results);
 
-        // Batch-fetch unique service names
         const uniqueIds = [...new Set(results.map(b => b.serviceId))];
         const entries = await Promise.all(
           uniqueIds.map(async id => {
@@ -76,18 +81,26 @@ export default function BookingsPage() {
 
   const filtered = bookings.filter(b => {
     const displayStatus = getDisplayStatus(b);
-    return filter === 'all' ? displayStatus !== 'expired' : displayStatus === filter;
+    const statusMatch = filter === 'all' ? displayStatus !== 'expired' : displayStatus === filter;
+    const emailMatch = emailFilter ? b.bookerEmail === emailFilter : true;
+    const serviceMatch = serviceFilter ? b.serviceId === serviceFilter : true;
+    return statusMatch && emailMatch && serviceMatch;
   });
 
   const sorted = [...filtered].sort((a, b) => {
     const ai = STATUS_ORDER.indexOf(getDisplayStatus(a));
     const bi = STATUS_ORDER.indexOf(getDisplayStatus(b));
     if (ai !== bi) return ai - bi;
-    // Within same status — newest first
     return new Date(b.date).getTime() - new Date(a.date).getTime();
   });
 
   const pendingCount = bookings.filter(b => b.status === 'pending').length;
+  const activeUrlFilter = emailFilter ?? serviceFilter;
+  const filterLabel = emailFilter
+    ? emailFilter
+    : serviceFilter
+      ? (serviceNames.get(serviceFilter) ?? 'this service')
+      : null;
 
   return (
     <div className="min-h-screen bg-white">
@@ -104,6 +117,22 @@ export default function BookingsPage() {
       />
 
       <div className="px-5 py-8 lg:pl-28 max-w-2xl lg:max-w-3xl mx-auto">
+        {/* URL filter banner */}
+        {activeUrlFilter && filterLabel && (
+          <div className="flex items-center justify-between gap-3 mb-5 px-4 py-2.5 bg-[#E0F2FE] rounded-2xl">
+            <p className="text-[13px] text-[#1A1A2E]/70 truncate">
+              Showing appointments for <span className="font-medium text-[#1A1A2E]">{filterLabel}</span>
+            </p>
+            <Link
+              href="/bookings"
+              className="shrink-0 flex items-center gap-1 text-[12px] font-medium text-[#1A1A2E]/50 hover:text-[#FF0064] transition-colors"
+            >
+              <X className="w-3.5 h-3.5" />
+              Clear
+            </Link>
+          </div>
+        )}
+
         {/* Filters */}
         <div className="mb-6">
           <BookingFilters selected={filter} onChange={setFilter} />

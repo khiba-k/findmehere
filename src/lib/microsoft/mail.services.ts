@@ -9,6 +9,26 @@ interface TokenCache {
 
 let tokenCache: TokenCache | null = null;
 
+async function fetchWithRetry(url: string, options: RequestInit, maxAttempts = 3): Promise<Response> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    if (attempt > 0) {
+      await new Promise(resolve => setTimeout(resolve, 1000 * Math.pow(2, attempt - 1)));
+    }
+    try {
+      return await fetch(url, options);
+    } catch (err) {
+      // Only retry on network-level failures (TypeError), not HTTP errors
+      if (err instanceof TypeError) {
+        lastError = err;
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastError;
+}
+
 async function getAppAccessToken(): Promise<string> {
   if (tokenCache && Date.now() < tokenCache.expiresAt - 60_000) {
     return tokenCache.token;
@@ -21,7 +41,7 @@ async function getAppAccessToken(): Promise<string> {
     scope: 'https://graph.microsoft.com/.default',
   });
 
-  const res = await fetch(
+  const res = await fetchWithRetry(
     `https://login.microsoftonline.com/${TENANT_ID}/oauth2/v2.0/token`,
     { method: 'POST', body, headers: { 'Content-Type': 'application/x-www-form-urlencoded' } }
   );
@@ -51,7 +71,7 @@ interface SendEmailOptions {
 export async function sendEmail({ to, subject, html, from }: SendEmailOptions): Promise<void> {
   const token = await getAppAccessToken();
 
-  const res = await fetch(
+  const res = await fetchWithRetry(
     `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(from)}/sendMail`,
     {
       method: 'POST',
