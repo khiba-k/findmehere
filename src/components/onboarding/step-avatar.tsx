@@ -33,12 +33,16 @@ export default function StepAvatar({ data, onNext, onBack }: StepProps) {
     onNext({ profilePictureFile: file ?? undefined });
   }
 
+  const isCompany = data.isCompany ?? false;
+
   return (
     <div className="w-full">
       <h2 className="font-clash text-[28px] font-bold text-[#1A1A2E] mb-2">
-        Add a profile picture
+        {isCompany ? 'Add a logo' : 'Add a profile picture'}
       </h2>
-      <p className="text-[14px] text-gray-400 mb-8">Helps clients recognise you instantly.</p>
+      <p className="text-[14px] text-gray-400 mb-8">
+        {isCompany ? 'Helps clients recognise your brand instantly.' : 'Helps clients recognise you instantly.'}
+      </p>
 
       <div className="flex flex-col items-center mb-8">
         <button
@@ -77,7 +81,7 @@ export default function StepAvatar({ data, onNext, onBack }: StepProps) {
             onClick={handleRemove}
             className="mt-3 text-[12px] text-gray-400 underline underline-offset-2 hover:text-[#FF0064] transition-colors"
           >
-            Remove photo
+            {isCompany ? 'Remove logo' : 'Remove photo'}
           </button>
         )}
       </div>

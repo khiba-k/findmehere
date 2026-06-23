@@ -17,6 +17,8 @@ export async function saveOnboardingData(uid: string, data: OnboardingData): Pro
       ...rest,
       profilePicture,
       companyName: rest.companyName ?? null,
+      phone: rest.phone ?? null,
+      profession: rest.profession ?? null,
       address: rest.address ?? null,
       lat: rest.lat ?? null,
       lng: rest.lng ?? null,

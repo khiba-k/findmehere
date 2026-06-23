@@ -1,12 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import { PhoneInput } from 'react-international-phone';
+import 'react-international-phone/style.css';
 import type { StepProps } from '@/types/onboarding.types';
 
 export default function StepName({ data, onNext, onBack, isFirst }: StepProps) {
   const [isCompany, setIsCompany] = useState(data.isCompany ?? false);
   const [displayName, setDisplayName] = useState(data.displayName ?? '');
   const [companyName, setCompanyName] = useState(data.companyName ?? '');
+  const [phone, setPhone] = useState(data.phone ?? '');
   const [error, setError] = useState('');
 
   function handleContinue() {
@@ -22,6 +25,7 @@ export default function StepName({ data, onNext, onBack, isFirst }: StepProps) {
       displayName: displayName.trim(),
       isCompany,
       companyName: isCompany ? companyName.trim() : undefined,
+      phone: phone || undefined,
     });
   }
 
@@ -82,6 +86,37 @@ export default function StepName({ data, onNext, onBack, isFirst }: StepProps) {
             />
           </div>
         )}
+
+        <div>
+          <label className="block text-[13px] font-medium text-[#1A1A2E] mb-1.5">
+            Cell number
+          </label>
+          <PhoneInput
+            defaultCountry="za"
+            value={phone}
+            onChange={setPhone}
+            style={{ width: '100%' }}
+            inputStyle={{
+              width: '100%',
+              height: '48px',
+              fontSize: '14px',
+              border: '1px solid #e5e7eb',
+              borderRadius: '0 12px 12px 0',
+              color: '#1A1A2E',
+            }}
+            countrySelectorStyleProps={{
+              buttonStyle: {
+                height: '48px',
+                border: '1px solid #e5e7eb',
+                borderRight: 'none',
+                borderRadius: '12px 0 0 12px',
+                backgroundColor: '#fff',
+                paddingLeft: '10px',
+                paddingRight: '8px',
+              },
+            }}
+          />
+        </div>
       </div>
 
       {error && <p className="mt-3 text-[12px] text-[#FF0064]">{error}</p>}

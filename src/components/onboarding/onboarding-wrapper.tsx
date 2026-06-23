@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '@/lib/firebase/config';
 import { useAuth } from '@/hooks/use-auth';
 import { useOnboarding } from '@/hooks/use-onboarding';
 import type { OnboardingData } from '@/types/onboarding.types';
@@ -17,14 +19,29 @@ const StepLocation = dynamic(() => import('./step-location'), { ssr: false });
 export default function OnboardingWrapper() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
+  const [checking, setChecking] = useState(true);
 
   useEffect(() => {
-    if (!authLoading && !user) {
+    if (authLoading) return;
+    if (!user) {
       router.replace('/auth');
+      return;
     }
+    getDoc(doc(db, 'users', user.uid))
+      .then(snap => {
+        if (snap.exists()) {
+          const d = snap.data();
+          if (d.displayName && d.subdomain && d.phone) {
+            router.replace('/profile');
+            return;
+          }
+        }
+        setChecking(false);
+      })
+      .catch(() => setChecking(false));
   }, [authLoading, user, router]);
 
-  if (authLoading || !user) {
+  if (authLoading || checking) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
         <span className="w-5 h-5 border-2 border-[#FF0064] border-t-transparent rounded-full animate-spin" />
@@ -32,7 +49,7 @@ export default function OnboardingWrapper() {
     );
   }
 
-  return <OnboardingFlow uid={user.uid} />;
+  return <OnboardingFlow uid={user!.uid} />;
 }
 
 function OnboardingFlow({ uid }: { uid: string }) {
@@ -57,9 +74,7 @@ function OnboardingFlow({ uid }: { uid: string }) {
     if (isLast) {
       submit(stepData)
         .then(() => router.push('/profile'))
-        .catch(() => {
-          // saveError is set inside the hook
-        });
+        .catch(() => {});
     } else {
       goNext(stepData);
     }

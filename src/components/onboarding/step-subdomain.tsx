@@ -104,7 +104,7 @@ export default function StepSubdomain({ data, onNext, onBack }: StepProps) {
               <span className="text-[#1A1A2E]">.findmehere.co.za</span>
             </>
           ) : (
-            <span className="text-gray-400">yourname.findmehere.co.za</span>
+            <span className="text-gray-400">{data.isCompany ? 'yourcompanyname' : 'yourname'}.findmehere.co.za</span>
           )}
         </span>
       </div>

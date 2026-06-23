@@ -22,6 +22,8 @@ export interface User {
   displayName: string;
   isCompany: boolean;
   companyName?: string;
+  phone?: string;
+  profession?: string;
   bio?: string;
   profilePicture?: string;
   address?: string;

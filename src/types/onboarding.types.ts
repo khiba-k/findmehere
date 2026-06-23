@@ -2,6 +2,8 @@ export interface OnboardingData {
   displayName: string;
   isCompany: boolean;
   companyName?: string;
+  phone?: string;
+  profession?: string;
   profilePicture?: string;
   profilePictureFile?: File;
   bio?: string;
