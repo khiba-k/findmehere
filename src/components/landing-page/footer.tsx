@@ -88,7 +88,7 @@ export default function Footer() {
           <p className="text-[11px] font-semibold text-white/30 uppercase tracking-widest mb-4">Legal</p>
           <ul className="flex flex-col gap-2.5">
             <li>
-              <a href="/privacy-policy" className="text-[14px] text-white/50 hover:text-white transition-colors no-underline">
+              <a href="/privacy" className="text-[14px] text-white/50 hover:text-white transition-colors no-underline">
                 Privacy policy
               </a>
             </li>

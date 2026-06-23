@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { signInWithGoogle, signInWithMicrosoft } from '@/lib/firebase/auth.services';
 import { useAuth } from '@/hooks/use-auth';
 
@@ -146,7 +147,7 @@ export default function SignInForm() {
         {/* Fine print */}
         <p className="mt-8 text-[11px] text-gray-400 text-center leading-relaxed">
           By continuing, you agree to our{' '}
-          <span className="underline underline-offset-2 cursor-pointer">Privacy Policy</span>.
+          <Link href="/privacy" className="underline underline-offset-2 hover:text-[#FF0064] transition-colors">Privacy Policy</Link>.
         </p>
       </div>
     </div>
