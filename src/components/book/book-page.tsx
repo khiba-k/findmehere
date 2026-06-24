@@ -1,15 +1,26 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import type { User } from '@/types/user.types';
-import type { Availability } from '@/types/availability.types';
+import type { Availability, WeekDay } from '@/types/availability.types';
 import type { Service } from '@/types/service.types';
 import DateServiceStep from './date-service-step';
 import SlotsStep from './slots-step';
 import BookingFormStep from './booking-form-step';
 import ConfirmationStep from './confirmation-step';
+import DatePicker from '@/components/ui/date-picker';
+
+const JS_TO_WEEK_DAY: Record<number, WeekDay> = {
+  0: 'sunday',
+  1: 'monday',
+  2: 'tuesday',
+  3: 'wednesday',
+  4: 'thursday',
+  5: 'friday',
+  6: 'saturday',
+};
 
 function localToday(): string {
   const d = new Date();
@@ -23,6 +34,18 @@ function localToday(): string {
 function addDays(dateStr: string, days: number): string {
   const d = new Date(dateStr + 'T00:00:00');
   d.setDate(d.getDate() + days);
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, '0'),
+    String(d.getDate()).padStart(2, '0'),
+  ].join('-');
+}
+
+function toLocalDate(str: string): Date {
+  return new Date(str + 'T00:00:00');
+}
+
+function fromDate(d: Date): string {
   return [
     d.getFullYear(),
     String(d.getMonth() + 1).padStart(2, '0'),
@@ -55,36 +78,54 @@ export default function BookPage({ user, availability, services }: Props) {
     setSelectedSlot(null);
   }, []);
 
+  // Disabled matcher: days of the week not enabled in the owner's availability
+  const disabledDays = useMemo(() => {
+    if (!availability) return undefined;
+    return (date: Date): boolean => {
+      const weekDay = JS_TO_WEEK_DAY[date.getDay()];
+      return !(availability.days[weekDay]?.enabled);
+    };
+  }, [availability]);
+
   const ownerName = user.isCompany && user.companyName ? user.companyName : user.displayName;
 
   return (
     <div className="min-h-screen bg-white flex flex-col">
-      {/* Sticky header — date picker always visible */}
-      <div className="sticky top-0 z-20 bg-white border-b border-gray-100 px-5 py-4">
-        <div className="max-w-sm mx-auto">
-          {step < 4 && (
+      {/* Compact sticky bar — back link + name */}
+      <div className="sticky top-0 z-20 bg-white border-b border-gray-100 px-5 py-3">
+        <div className="max-w-sm mx-auto flex items-center justify-between gap-3">
+          {step < 4 ? (
             <Link
               href="/"
-              className="flex items-center gap-1.5 text-[#1A1A2E]/35 text-[12px] mb-3 hover:text-[#1A1A2E]/60 transition-colors"
+              className="flex items-center gap-1.5 text-[#1A1A2E]/35 text-[12px] hover:text-[#1A1A2E]/60 transition-colors"
             >
               <ArrowLeft className="w-3 h-3" />
-              Back to profile
+              Back
             </Link>
+          ) : (
+            <span />
           )}
-          <p className="text-[11px] font-semibold text-[#1A1A2E]/30 uppercase tracking-widest mb-1.5">
+          <p className="text-[11px] font-semibold text-[#1A1A2E]/30 uppercase tracking-widest">
             Book with {ownerName}
           </p>
-          <input
-            type="date"
-            value={selectedDate}
-            min={today}
-            max={maxDate}
-            onChange={e => handleDateChange(e.target.value)}
-            disabled={step === 4}
-            className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-[14px] text-[#1A1A2E] font-medium focus:outline-none focus:border-[#FF0064] focus:ring-1 focus:ring-[#FF0064] disabled:opacity-40"
-          />
         </div>
       </div>
+
+      {/* Inline calendar — always visible while booking */}
+      {step < 4 && (
+        <div className="px-5 pt-5 pb-3 border-b border-gray-50 bg-white">
+          <div className="max-w-sm mx-auto">
+            <DatePicker
+              inline
+              value={toLocalDate(selectedDate)}
+              onChange={d => d && handleDateChange(fromDate(d))}
+              min={toLocalDate(today)}
+              max={toLocalDate(maxDate)}
+              disabled={disabledDays}
+            />
+          </div>
+        </div>
+      )}
 
       {/* Step content */}
       <div className="flex-1 px-5 py-6 max-w-sm mx-auto w-full">

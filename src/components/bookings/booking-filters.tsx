@@ -28,8 +28,8 @@ export default function BookingFilters({ selected, onChange }: Props) {
           onClick={() => onChange(value)}
           className={`px-4 py-2 rounded-full text-[13px] font-semibold transition-all ${
             selected === value
-              ? 'bg-[#1A1A2E] text-white'
-              : 'bg-[#E0F2FE] text-[#1A1A2E]/60 hover:text-[#1A1A2E]'
+              ? 'bg-[#FF0064] text-white'
+              : 'bg-[#FF0064]/10 text-[#FF0064]/70 hover:text-[#FF0064]'
           }`}
         >
           {label}
