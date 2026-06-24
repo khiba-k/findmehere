@@ -1,6 +1,5 @@
 import type { NextRequest } from 'next/server';
-import { collection, doc, getDoc, getDocs, query, updateDoc, where } from 'firebase/firestore';
-import { db } from '@/lib/firebase/config';
+import { adminDb } from '@/lib/firebase/admin';
 import type { User } from '@/types/user.types';
 import type { Availability } from '@/types/availability.types';
 
@@ -15,17 +14,17 @@ export async function POST(request: NextRequest) {
     }
 
     const [userSnap, availSnap, servicesSnap] = await Promise.all([
-      getDoc(doc(db, 'users', uid)),
-      getDoc(doc(db, 'availability', uid)),
-      getDocs(query(collection(db, 'services'), where('uid', '==', uid))),
+      adminDb.collection('users').doc(uid).get(),
+      adminDb.collection('availability').doc(uid).get(),
+      adminDb.collection('services').where('uid', '==', uid).get(),
     ]);
 
-    if (!userSnap.exists()) {
+    if (!userSnap.exists) {
       return Response.json({ error: 'User not found' }, { status: 404 });
     }
 
     const user = userSnap.data() as User;
-    const availability = availSnap.exists() ? (availSnap.data() as Availability) : null;
+    const availability = availSnap.exists ? (availSnap.data() as Availability) : null;
 
     const missing: MissingItem[] = [];
 
@@ -46,7 +45,7 @@ export async function POST(request: NextRequest) {
       return Response.json({ success: false, missing });
     }
 
-    await updateDoc(doc(db, 'users', uid), { isActive: true });
+    await adminDb.collection('users').doc(uid).update({ isActive: true });
 
     return Response.json({ success: true, subdomain: user.subdomain });
   } catch (err) {

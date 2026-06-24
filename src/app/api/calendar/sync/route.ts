@@ -1,6 +1,5 @@
 import type { NextRequest } from 'next/server';
-import { doc, getDoc, updateDoc } from 'firebase/firestore';
-import { db } from '@/lib/firebase/config';
+import { adminDb } from '@/lib/firebase/admin';
 import type { User } from '@/types/user.types';
 import type { Availability } from '@/types/availability.types';
 import type { CalendarEvent, CalendarProvider, TokenRefreshResult } from '@/types/calendar.types';
@@ -22,7 +21,7 @@ async function refreshAndSave(
     result = await refreshMicrosoftToken(refreshToken);
   }
 
-  await updateDoc(doc(db, 'users', uid), {
+  await adminDb.collection('users').doc(uid).update({
     calendarAccessToken: result.accessToken,
     calendarTokenExpiresAt: result.expiresAt,
   });
@@ -49,16 +48,16 @@ export async function GET(request: NextRequest) {
   try {
     // ── 1. Load user and availability documents ────────────────────────────
     const [userSnap, availabilitySnap] = await Promise.all([
-      getDoc(doc(db, 'users', uid)),
-      getDoc(doc(db, 'availability', uid)),
+      adminDb.collection('users').doc(uid).get(),
+      adminDb.collection('availability').doc(uid).get(),
     ]);
 
-    if (!userSnap.exists()) {
+    if (!userSnap.exists) {
       return Response.json({ error: 'User not found' }, { status: 404 });
     }
 
     const user = userSnap.data() as User;
-    const availability = availabilitySnap.exists()
+    const availability = availabilitySnap.exists
       ? (availabilitySnap.data() as Availability)
       : null;
 

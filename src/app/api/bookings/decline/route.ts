@@ -1,6 +1,5 @@
 import type { NextRequest } from 'next/server';
-import { doc, getDoc, updateDoc } from 'firebase/firestore';
-import { db } from '@/lib/firebase/config';
+import { adminDb } from '@/lib/firebase/admin';
 import { sendEmail } from '@/lib/microsoft/mail.services';
 import { buildAppointmentDeclinedEmail } from '@/lib/microsoft/mail-templates/appointment-declined';
 import type { Booking } from '@/types/booking.types';
@@ -15,23 +14,23 @@ async function declineBooking(bookingId: string): Promise<{
   subdomain?: string;
   error?: string;
 }> {
-  const bookingSnap = await getDoc(doc(db, 'bookings', bookingId));
+  const bookingSnap = await adminDb.collection('bookings').doc(bookingId).get();
 
-  if (!bookingSnap.exists()) return { ok: false, error: 'Booking not found' };
+  if (!bookingSnap.exists) return { ok: false, error: 'Booking not found' };
 
   const booking = bookingSnap.data() as Booking;
 
   if (booking.status !== 'pending') {
-    const ownerSnap = await getDoc(doc(db, 'users', booking.ownerUid));
-    const subdomain = ownerSnap.exists() ? (ownerSnap.data() as User).subdomain : '';
+    const ownerSnap = await adminDb.collection('users').doc(booking.ownerUid).get();
+    const subdomain = ownerSnap.exists ? (ownerSnap.data() as User).subdomain : '';
     return { ok: true, alreadyProcessed: true, booking, subdomain };
   }
 
-  const ownerSnap = await getDoc(doc(db, 'users', booking.ownerUid));
-  const subdomain = ownerSnap.exists() ? (ownerSnap.data() as User).subdomain : '';
-  const ownerName = ownerSnap.exists() ? (ownerSnap.data() as User).displayName : '';
+  const ownerSnap = await adminDb.collection('users').doc(booking.ownerUid).get();
+  const subdomain = ownerSnap.exists ? (ownerSnap.data() as User).subdomain : '';
+  const ownerName = ownerSnap.exists ? (ownerSnap.data() as User).displayName : '';
 
-  await updateDoc(doc(db, 'bookings', bookingId), {
+  await adminDb.collection('bookings').doc(bookingId).update({
     status: 'declined',
     declinedAt: new Date(),
   });

@@ -1,7 +1,6 @@
 import type { NextRequest } from 'next/server';
-import { collection, doc, getDoc, getDocs, query, where } from 'firebase/firestore';
 import Holidays from 'date-holidays';
-import { db } from '@/lib/firebase/config';
+import { adminDb } from '@/lib/firebase/admin';
 import type { Availability, WeekDay } from '@/types/availability.types';
 import type { Booking } from '@/types/booking.types';
 
@@ -54,8 +53,8 @@ export async function GET(request: NextRequest) {
   const weekDay = WEEK_DAY_MAP[new Date(Date.UTC(year, month - 1, day)).getUTCDay()];
 
   // Fetch availability document
-  const availSnap = await getDoc(doc(db, 'availability', uid));
-  if (!availSnap.exists()) {
+  const availSnap = await adminDb.collection('availability').doc(uid).get();
+  if (!availSnap.exists) {
     return Response.json({ slots: [], unavailable: true });
   }
   const availability = availSnap.data() as Availability;
@@ -103,9 +102,10 @@ export async function GET(request: NextRequest) {
   }
 
   // Remove slots overlapping with existing bookings for this owner + date
-  const bookingsSnap = await getDocs(
-    query(collection(db, 'bookings'), where('ownerUid', '==', uid), where('date', '==', date))
-  );
+  const bookingsSnap = await adminDb.collection('bookings')
+    .where('ownerUid', '==', uid)
+    .where('date', '==', date)
+    .get();
   const bookedRanges = bookingsSnap.docs
     .map(d => d.data() as Booking)
     .filter(b => b.status === 'pending' || b.status === 'confirmed')

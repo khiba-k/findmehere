@@ -1,6 +1,5 @@
 import type { NextRequest } from 'next/server';
-import { doc, updateDoc, setDoc } from 'firebase/firestore';
-import { db } from '@/lib/firebase/config';
+import { adminDb } from '@/lib/firebase/admin';
 import { exchangeGoogleCode } from '@/lib/google/oauth.services';
 
 export async function GET(request: NextRequest) {
@@ -16,7 +15,7 @@ export async function GET(request: NextRequest) {
   try {
     const tokens = await exchangeGoogleCode(code);
 
-    await updateDoc(doc(db, 'users', state), {
+    await adminDb.collection('users').doc(state).update({
       calendarAccessToken: tokens.accessToken,
       calendarRefreshToken: tokens.refreshToken,
       calendarTokenExpiresAt: tokens.expiresAt,
@@ -24,8 +23,7 @@ export async function GET(request: NextRequest) {
       calendarConnected: true,
     });
 
-    await setDoc(
-      doc(db, 'availability', state),
+    await adminDb.collection('availability').doc(state).set(
       { calendarSynced: true },
       { merge: true }
     );

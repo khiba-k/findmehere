@@ -1,6 +1,5 @@
 import type { NextRequest } from 'next/server';
-import { doc, getDoc } from 'firebase/firestore';
-import { db } from '@/lib/firebase/config';
+import { adminDb } from '@/lib/firebase/admin';
 import { sendEmail } from '@/lib/microsoft/mail.services';
 import { buildAppointmentRequestEmail } from '@/lib/microsoft/mail-templates/appointment-request';
 import { buildAppointmentReceivedEmail } from '@/lib/microsoft/mail-templates/appointment-received';
@@ -32,20 +31,20 @@ export async function POST(request: NextRequest) {
       return Response.json({ error: 'bookingId is required' }, { status: 400 });
     }
 
-    const bookingSnap = await getDoc(doc(db, 'bookings', bookingId));
-    if (!bookingSnap.exists()) {
+    const bookingSnap = await adminDb.collection('bookings').doc(bookingId).get();
+    if (!bookingSnap.exists) {
       return Response.json({ error: 'Booking not found' }, { status: 404 });
     }
 
     const booking = bookingSnap.data() as Booking;
 
     const [ownerSnap, serviceSnap] = await Promise.all([
-      getDoc(doc(db, 'users', booking.ownerUid)),
-      getDoc(doc(db, 'services', booking.serviceId)),
+      adminDb.collection('users').doc(booking.ownerUid).get(),
+      adminDb.collection('services').doc(booking.serviceId).get(),
     ]);
 
-    const owner = ownerSnap.exists() ? (ownerSnap.data() as User) : null;
-    const service = serviceSnap.exists() ? (serviceSnap.data() as Service) : null;
+    const owner = ownerSnap.exists ? (ownerSnap.data() as User) : null;
+    const service = serviceSnap.exists ? (serviceSnap.data() as Service) : null;
 
     if (!owner) {
       return Response.json({ error: 'Owner not found' }, { status: 404 });

@@ -1,5 +1,4 @@
-import { collection, getDocs, query, where, updateDoc, doc, getDoc } from 'firebase/firestore';
-import { db } from '@/lib/firebase/config';
+import { adminDb } from '@/lib/firebase/admin';
 import { sendEmail } from '@/lib/microsoft/mail.services';
 import { buildAppointmentExpiredEmail } from '@/lib/microsoft/mail-templates/appointment-expired';
 import type { Booking } from '@/types/booking.types';
@@ -11,9 +10,7 @@ export async function GET() {
   try {
     const now = new Date();
 
-    const snap = await getDocs(
-      query(collection(db, 'bookings'), where('status', '==', 'pending'))
-    );
+    const snap = await adminDb.collection('bookings').where('status', '==', 'pending').get();
 
     const expired: Booking[] = [];
 
@@ -30,13 +27,13 @@ export async function GET() {
     await Promise.all(
       expired.map(async (booking) => {
         try {
-          await updateDoc(doc(db, 'bookings', booking.bookingId), {
+          await adminDb.collection('bookings').doc(booking.bookingId).update({
             status: 'expired',
             expiredAt: now,
           });
 
-          const ownerSnap = await getDoc(doc(db, 'users', booking.ownerUid));
-          if (!ownerSnap.exists()) return;
+          const ownerSnap = await adminDb.collection('users').doc(booking.ownerUid).get();
+          if (!ownerSnap.exists) return;
 
           const owner = ownerSnap.data() as User;
           const bookUrl = `https://${owner.subdomain}.findmehere.co.za/book`;

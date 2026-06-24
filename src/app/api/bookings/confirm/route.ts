@@ -1,6 +1,6 @@
 import type { NextRequest } from 'next/server';
-import { collection, doc, getDoc, getDocs, query, where, addDoc, updateDoc, increment } from 'firebase/firestore';
-import { db } from '@/lib/firebase/config';
+import { FieldValue } from 'firebase-admin/firestore';
+import { adminDb } from '@/lib/firebase/admin';
 import type { Booking } from '@/types/booking.types';
 import type { User } from '@/types/user.types';
 import type { Service } from '@/types/service.types';
@@ -42,7 +42,7 @@ async function getValidAccessToken(user: User, ownerUid: string): Promise<string
     ? await refreshGoogleToken(user.calendarRefreshToken)
     : await refreshMicrosoftToken(user.calendarRefreshToken);
 
-  await updateDoc(doc(db, 'users', ownerUid), {
+  await adminDb.collection('users').doc(ownerUid).update({
     calendarAccessToken: result.accessToken,
     calendarTokenExpiresAt: result.expiresAt,
   });
@@ -60,12 +60,12 @@ async function confirmBooking(bookingId: string, ownerUid: string): Promise<{
   error?: string;
 }> {
   const [bookingSnap, userSnap] = await Promise.all([
-    getDoc(doc(db, 'bookings', bookingId)),
-    getDoc(doc(db, 'users', ownerUid)),
+    adminDb.collection('bookings').doc(bookingId).get(),
+    adminDb.collection('users').doc(ownerUid).get(),
   ]);
 
-  if (!bookingSnap.exists()) return { ok: false, error: 'Booking not found', meetLink: null };
-  if (!userSnap.exists()) return { ok: false, error: 'User not found', meetLink: null };
+  if (!bookingSnap.exists) return { ok: false, error: 'Booking not found', meetLink: null };
+  if (!userSnap.exists) return { ok: false, error: 'User not found', meetLink: null };
 
   const booking = bookingSnap.data() as Booking;
   const user = userSnap.data() as User;
@@ -81,8 +81,8 @@ async function confirmBooking(bookingId: string, ownerUid: string): Promise<{
     try {
       const accessToken = await getValidAccessToken(user, ownerUid);
       if (accessToken) {
-        const serviceSnap = await getDoc(doc(db, 'services', booking.serviceId));
-        if (serviceSnap.exists()) serviceName = (serviceSnap.data() as Service).name;
+        const serviceSnap = await adminDb.collection('services').doc(booking.serviceId).get();
+        if (serviceSnap.exists) serviceName = (serviceSnap.data() as Service).name;
 
         meetLink = user.calendarProvider === 'google'
           ? await createGoogleCalendarEvent(accessToken, booking, serviceName)
@@ -95,12 +95,12 @@ async function confirmBooking(bookingId: string, ownerUid: string): Promise<{
 
   if (!serviceName || serviceName === 'Appointment') {
     try {
-      const serviceSnap = await getDoc(doc(db, 'services', booking.serviceId));
-      if (serviceSnap.exists()) serviceName = (serviceSnap.data() as Service).name;
+      const serviceSnap = await adminDb.collection('services').doc(booking.serviceId).get();
+      if (serviceSnap.exists) serviceName = (serviceSnap.data() as Service).name;
     } catch { /* non-fatal */ }
   }
 
-  await updateDoc(doc(db, 'bookings', bookingId), {
+  await adminDb.collection('bookings').doc(bookingId).update({
     status: 'confirmed',
     confirmedAt: new Date(),
     meetLink: meetLink ?? null,
@@ -110,23 +110,20 @@ async function confirmBooking(bookingId: string, ownerUid: string): Promise<{
 }
 
 async function upsertClient(booking: Booking, ownerUid: string) {
-  const snap = await getDocs(
-    query(
-      collection(db, 'clients'),
-      where('ownerUid', '==', ownerUid),
-      where('email', '==', booking.bookerEmail),
-    )
-  );
+  const snap = await adminDb.collection('clients')
+    .where('ownerUid', '==', ownerUid)
+    .where('email', '==', booking.bookerEmail)
+    .get();
 
   const today = new Date();
 
   if (!snap.empty) {
-    await updateDoc(doc(db, 'clients', snap.docs[0].id), {
+    await adminDb.collection('clients').doc(snap.docs[0].id).update({
       lastBookingDate: today,
-      totalBookings: increment(1),
+      totalBookings: FieldValue.increment(1),
     });
   } else {
-    await addDoc(collection(db, 'clients'), {
+    await adminDb.collection('clients').add({
       ownerUid,
       name: booking.bookerName,
       email: booking.bookerEmail,
