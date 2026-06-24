@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { PhoneInput } from 'react-international-phone';
+import 'react-international-phone/style.css';
 import type { User } from '@/types/user.types';
 import type { Service } from '@/types/service.types';
 import { createBooking } from '@/lib/firebase/bookings.services';
@@ -144,13 +146,30 @@ export default function BookingFormStep({ user, service, date, slot, onConfirm, 
           <label className="block text-[11px] font-semibold text-[#1A1A2E]/40 uppercase tracking-wide mb-1.5">
             Phone number
           </label>
-          <input
-            type="tel"
-            required
+          <PhoneInput
+            defaultCountry="za"
             value={phone}
-            onChange={e => setPhone(e.target.value)}
-            placeholder="+27 71 000 0000"
-            className={inputClass}
+            onChange={setPhone}
+            style={{ width: '100%' }}
+            inputStyle={{
+              width: '100%',
+              height: '48px',
+              fontSize: '14px',
+              border: '1px solid #e5e7eb',
+              borderRadius: '0 12px 12px 0',
+              color: '#1A1A2E',
+            }}
+            countrySelectorStyleProps={{
+              buttonStyle: {
+                height: '48px',
+                border: '1px solid #e5e7eb',
+                borderRight: 'none',
+                borderRadius: '12px 0 0 12px',
+                backgroundColor: '#fff',
+                paddingLeft: '10px',
+                paddingRight: '8px',
+              },
+            }}
           />
         </div>
 

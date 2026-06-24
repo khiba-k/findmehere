@@ -9,10 +9,11 @@ const FROM = 'info@findmehere.co.za';
 
 export async function POST(request: NextRequest) {
   try {
-    const { ownerUid, senderName, senderEmail, subject, message } = (await request.json()) as {
+    const { ownerUid, senderName, senderEmail, senderPhone, subject, message } = (await request.json()) as {
       ownerUid: string;
       senderName: string;
       senderEmail: string;
+      senderPhone?: string;
       subject: string;
       message: string;
     };
@@ -32,6 +33,7 @@ export async function POST(request: NextRequest) {
       ownerName: owner.displayName,
       senderName: senderName.trim(),
       senderEmail: senderEmail.trim(),
+      senderPhone: senderPhone?.trim() || undefined,
       subject: subject.trim(),
       message: message.trim(),
     });

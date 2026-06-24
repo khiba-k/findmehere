@@ -2,6 +2,7 @@ interface Params {
   ownerName: string;
   senderName: string;
   senderEmail: string;
+  senderPhone?: string;
   subject: string;
   message: string;
 }
@@ -38,6 +39,8 @@ export function buildContactFormEmail(p: Params): { subject: string; html: strin
                       <td style="padding:5px 0;font-size:13px;color:#1A1A2E;font-weight:500;">${p.senderName}</td></tr>
                   <tr><td style="padding:5px 0;font-size:12px;font-weight:600;color:#1A1A2E;opacity:0.45;width:60px;vertical-align:top;">Email</td>
                       <td style="padding:5px 0;font-size:13px;color:#1A1A2E;font-weight:500;">${p.senderEmail}</td></tr>
+                  ${p.senderPhone ? `<tr><td style="padding:5px 0;font-size:12px;font-weight:600;color:#1A1A2E;opacity:0.45;width:60px;vertical-align:top;">Phone</td>
+                      <td style="padding:5px 0;font-size:13px;color:#1A1A2E;font-weight:500;">${p.senderPhone}</td></tr>` : ''}
                   <tr><td style="padding:5px 0;font-size:12px;font-weight:600;color:#1A1A2E;opacity:0.45;width:60px;vertical-align:top;">Subject</td>
                       <td style="padding:5px 0;font-size:13px;color:#1A1A2E;font-weight:500;">${p.subject}</td></tr>
                 </table>

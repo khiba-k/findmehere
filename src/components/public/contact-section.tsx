@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { Send } from 'lucide-react';
+import { PhoneInput } from 'react-international-phone';
+import 'react-international-phone/style.css';
 
 interface Props {
   ownerUid: string;
@@ -12,13 +14,14 @@ interface Props {
 export default function ContactSection({ ownerUid, ownerName, isPreview = false }: Props) {
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
+  const [senderPhone, setSenderPhone] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (isPreview) return;
     setError('');
@@ -27,7 +30,7 @@ export default function ContactSection({ ownerUid, ownerName, isPreview = false 
       const res = await fetch('/api/contact/user', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ownerUid, senderName, senderEmail, subject, message }),
+        body: JSON.stringify({ ownerUid, senderName, senderEmail, senderPhone, subject, message }),
       });
       if (!res.ok) throw new Error('Failed');
       setSent(true);
@@ -87,6 +90,39 @@ export default function ContactSection({ ownerUid, ownerName, isPreview = false 
                 onChange={e => setSenderEmail(e.target.value)}
                 placeholder="you@example.com"
                 className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
+                Phone <span className="text-[#1A1A2E]/30">(optional)</span>
+              </label>
+              <PhoneInput
+                defaultCountry="za"
+                value={senderPhone}
+                onChange={setSenderPhone}
+                disabled={isPreview}
+                style={{ width: '100%' }}
+                inputStyle={{
+                  width: '100%',
+                  height: '48px',
+                  fontSize: '14px',
+                  border: '1px solid #e5e7eb',
+                  borderRadius: '0 12px 12px 0',
+                  color: '#1A1A2E',
+                  backgroundColor: isPreview ? '#f9fafb' : '#fff',
+                }}
+                countrySelectorStyleProps={{
+                  buttonStyle: {
+                    height: '48px',
+                    border: '1px solid #e5e7eb',
+                    borderRight: 'none',
+                    borderRadius: '12px 0 0 12px',
+                    backgroundColor: isPreview ? '#f9fafb' : '#fff',
+                    paddingLeft: '10px',
+                    paddingRight: '8px',
+                  },
+                }}
               />
             </div>
 
