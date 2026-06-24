@@ -14,9 +14,10 @@ export interface LocationValue {
 interface Props {
   value: LocationValue;
   onChange: (value: LocationValue) => void;
+  hideToggle?: boolean;
 }
 
-export default function LocationForm({ value, onChange }: Props) {
+export default function LocationForm({ value, onChange, hideToggle = false }: Props) {
   const inputRef = useRef<HTMLInputElement>(null);
   const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
   const [loadError, setLoadError] = useState('');
@@ -118,31 +119,33 @@ export default function LocationForm({ value, onChange }: Props) {
       )}
 
       {/* Visibility toggle — disabled until a location is selected */}
-      <div
-        className={`mt-3 flex items-center justify-between px-4 py-3.5 rounded-xl border border-gray-100 transition-opacity ${
-          value.address ? 'bg-gray-50 opacity-100' : 'bg-gray-50 opacity-40 pointer-events-none'
-        }`}
-      >
-        <div>
-          <p className="text-[13px] font-medium text-[#1A1A2E]">Show location on profile</p>
-          <p className="text-[11px] text-gray-400 mt-0.5">Visible to everyone who visits your page</p>
-        </div>
-        <button
-          type="button"
-          onClick={toggleVisibility}
-          aria-checked={value.showLocation}
-          role="switch"
-          className={`relative w-11 h-6 rounded-full transition-colors focus:outline-none ${
-            value.showLocation ? 'bg-[#1A1A2E]' : 'bg-gray-200'
+      {!hideToggle && (
+        <div
+          className={`mt-3 flex items-center justify-between px-4 py-3.5 rounded-xl border border-gray-100 transition-opacity ${
+            value.address ? 'bg-gray-50 opacity-100' : 'bg-gray-50 opacity-40 pointer-events-none'
           }`}
         >
-          <span
-            className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
-              value.showLocation ? 'translate-x-5' : 'translate-x-0'
+          <div>
+            <p className="text-[13px] font-medium text-[#1A1A2E]">Show location on profile</p>
+            <p className="text-[11px] text-gray-400 mt-0.5">Visible to everyone who visits your page</p>
+          </div>
+          <button
+            type="button"
+            onClick={toggleVisibility}
+            aria-checked={value.showLocation}
+            role="switch"
+            className={`relative w-11 h-6 rounded-full transition-colors focus:outline-none ${
+              value.showLocation ? 'bg-[#1A1A2E]' : 'bg-gray-200'
             }`}
-          />
-        </button>
-      </div>
+          >
+            <span
+              className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
+                value.showLocation ? 'translate-x-5' : 'translate-x-0'
+              }`}
+            />
+          </button>
+        </div>
+      )}
     </div>
   );
 }
