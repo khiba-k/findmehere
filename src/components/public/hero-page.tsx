@@ -1,4 +1,4 @@
-import { MapPin, ExternalLink } from 'lucide-react';
+import { MapPin, ExternalLink, Phone } from 'lucide-react';
 import type { User } from '@/types/user.types';
 import type { Availability } from '@/types/availability.types';
 import type { Service } from '@/types/service.types';
@@ -75,6 +75,9 @@ export default function HeroPage({ user, availability, services = [], isPreview 
     socialLinks,
     isCompany,
     companyName,
+    profession,
+    phone,
+    showPhone,
   } = user;
 
   const name = isCompany && companyName ? companyName : displayName;
@@ -177,6 +180,23 @@ export default function HeroPage({ user, availability, services = [], isPreview 
             <h1 className="font-clash font-bold text-[#1A1A2E] leading-[1.18] text-[27px] sm:text-[34px] lg:text-[40px] max-w-md">
               {bio || `Hi, I'm ${name}`}
             </h1>
+
+            {profession && (
+              <span className="mt-3 inline-flex px-3.5 py-1 rounded-full bg-[#E0F2FE] text-[12px] font-semibold text-[#1A1A2E]/60">
+                {profession}
+              </span>
+            )}
+
+            {showPhone && phone && (
+              <div className="flex items-center gap-1.5 mt-3 text-[13px] text-[#1A1A2E]/45">
+                <Phone className="w-3.5 h-3.5 shrink-0" />
+                {isPreview ? (
+                  <span>{phone}</span>
+                ) : (
+                  <a href={`tel:${phone}`} className="hover:text-[#FF0064] transition-colors">{phone}</a>
+                )}
+              </div>
+            )}
 
             {showAddress && (
               <div className="flex flex-col items-center lg:items-start gap-1.5 mt-4">

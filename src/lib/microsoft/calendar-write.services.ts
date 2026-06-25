@@ -1,3 +1,6 @@
+import { setGlobalDispatcher, Agent } from 'undici';
+setGlobalDispatcher(new Agent({ connect: { family: 4 } }));
+
 import type { Booking } from '@/types/booking.types';
 
 const EVENTS_URL = 'https://graph.microsoft.com/v1.0/me/events';
