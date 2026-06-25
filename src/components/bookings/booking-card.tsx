@@ -47,6 +47,7 @@ interface Props {
 
 export default function BookingCard({ booking, displayStatus, serviceName, ownerUid, onStatusChange }: Props) {
   const [loading, setLoading] = useState<'confirm' | 'decline' | 'cancel' | null>(null);
+  const [confirmAction, setConfirmAction] = useState<'decline' | 'cancel' | null>(null);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -184,8 +185,44 @@ export default function BookingCard({ booking, displayStatus, serviceName, owner
       {/* Error */}
       {error && <p className="text-[11px] text-red-500 mt-2">{error}</p>}
 
+      {/* Confirm modal */}
+      {confirmAction && (
+        <div className="mt-3.5 p-3.5 bg-red-50 border border-red-100 rounded-xl">
+          <p className="text-[13px] font-semibold text-[#1A1A2E] mb-0.5">
+            {confirmAction === 'decline' ? 'Decline this booking?' : 'Cancel this booking?'}
+          </p>
+          <p className="text-[12px] text-[#1A1A2E]/50 mb-3">
+            {confirmAction === 'decline'
+              ? 'The booker will be notified by email.'
+              : 'The booker will be notified by email.'}
+          </p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                if (confirmAction === 'decline') handleDecline();
+                else handleCancel();
+                setConfirmAction(null);
+              }}
+              disabled={!!loading}
+              className="flex-1 py-2 bg-red-500 text-white text-[13px] font-semibold rounded-xl disabled:opacity-40 transition-opacity"
+            >
+              {loading ? (confirmAction === 'decline' ? 'Declining…' : 'Cancelling…') : (confirmAction === 'decline' ? 'Yes, decline' : 'Yes, cancel')}
+            </button>
+            <button
+              type="button"
+              onClick={() => setConfirmAction(null)}
+              disabled={!!loading}
+              className="flex-1 py-2 bg-white text-[#1A1A2E] text-[13px] font-semibold rounded-xl border border-gray-200 disabled:opacity-40 transition-opacity"
+            >
+              Keep it
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Actions */}
-      {displayStatus === 'pending' && (
+      {!confirmAction && displayStatus === 'pending' && (
         <div className="flex gap-2 mt-3.5">
           <button
             type="button"
@@ -197,24 +234,24 @@ export default function BookingCard({ booking, displayStatus, serviceName, owner
           </button>
           <button
             type="button"
-            onClick={handleDecline}
+            onClick={() => setConfirmAction('decline')}
             disabled={!!loading}
             className="flex-1 py-2.5 bg-red-50 text-red-500 text-[13px] font-semibold rounded-xl border border-red-100 disabled:opacity-40 transition-opacity"
           >
-            {loading === 'decline' ? 'Declining…' : 'Decline'}
+            Decline
           </button>
         </div>
       )}
 
-      {displayStatus === 'confirmed' && (
+      {!confirmAction && displayStatus === 'confirmed' && (
         <div className="mt-3.5">
           <button
             type="button"
-            onClick={handleCancel}
+            onClick={() => setConfirmAction('cancel')}
             disabled={!!loading}
             className="py-2 px-4 text-[12px] font-semibold text-[#1A1A2E]/40 border border-gray-200 rounded-xl disabled:opacity-40 hover:border-red-200 hover:text-red-400 transition-colors"
           >
-            {loading === 'cancel' ? 'Cancelling…' : 'Cancel booking'}
+            Cancel booking
           </button>
         </div>
       )}
