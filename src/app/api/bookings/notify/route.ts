@@ -3,7 +3,7 @@ import { adminDb } from '@/lib/firebase/admin';
 import { sendEmail } from '@/lib/microsoft/mail.services';
 import { buildAppointmentRequestEmail } from '@/lib/microsoft/mail-templates/appointment-request';
 import { buildAppointmentReceivedEmail } from '@/lib/microsoft/mail-templates/appointment-received';
-import type { Booking } from '@/types/booking.types';
+import type { BookingMeetingType } from '@/types/booking.types';
 import type { User } from '@/types/user.types';
 import type { Service } from '@/types/service.types';
 
@@ -23,24 +23,54 @@ function formatTime(time: string): string {
   return `${hour}:${m.toString().padStart(2, '0')} ${period}`;
 }
 
+interface BookingPayload {
+  bookingId: string;
+  ownerUid: string;
+  serviceId: string;
+  bookerName: string;
+  bookerEmail: string;
+  bookerPhone?: string;
+  date: string;
+  startTime: string;
+  endTime: string;
+  meetingType: BookingMeetingType;
+  status: string;
+  expiresAt: string;
+  createdAt: string;
+}
+
 export async function POST(request: NextRequest) {
   try {
-    const { bookingId } = (await request.json()) as { bookingId: string };
+    const body = (await request.json()) as BookingPayload;
 
-    if (!bookingId) {
-      return Response.json({ error: 'bookingId is required' }, { status: 400 });
+    const {
+      bookingId, ownerUid, serviceId, bookerName, bookerEmail, bookerPhone,
+      date, startTime, endTime, meetingType, status, expiresAt, createdAt,
+    } = body;
+
+    if (!bookingId || !ownerUid || !serviceId || !bookerName || !bookerEmail || !date) {
+      return Response.json({ error: 'Missing required booking fields' }, { status: 400 });
     }
 
-    const bookingSnap = await adminDb.collection('bookings').doc(bookingId).get();
-    if (!bookingSnap.exists) {
-      return Response.json({ error: 'Booking not found' }, { status: 404 });
-    }
-
-    const booking = bookingSnap.data() as Booking;
+    await adminDb.collection('bookings').doc(bookingId).set({
+      bookingId,
+      ownerUid,
+      serviceId,
+      bookerName,
+      bookerEmail,
+      bookerPhone: bookerPhone ?? '',
+      date,
+      startTime,
+      endTime,
+      meetingType,
+      status,
+      expiresAt: new Date(expiresAt),
+      createdAt: new Date(createdAt),
+    });
 
     const [ownerSnap, serviceSnap] = await Promise.all([
-      adminDb.collection('users').doc(booking.ownerUid).get(),
-      adminDb.collection('services').doc(booking.serviceId).get(),
+      adminDb.collection('users').doc(ownerUid).get(),
+      adminDb.collection('services').doc(serviceId).get(),
     ]);
 
     const owner = ownerSnap.exists ? (ownerSnap.data() as User) : null;
@@ -51,36 +81,36 @@ export async function POST(request: NextRequest) {
     }
 
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'https://findmehere.co.za';
-    const confirmUrl = `${baseUrl}/api/bookings/confirm?bookingId=${bookingId}&ownerUid=${booking.ownerUid}`;
+    const confirmUrl = `${baseUrl}/api/bookings/confirm?bookingId=${bookingId}&ownerUid=${ownerUid}`;
     const declineUrl = `${baseUrl}/api/bookings/decline?bookingId=${bookingId}`;
 
     const requestEmail = buildAppointmentRequestEmail({
       ownerName: owner.displayName,
-      bookerName: booking.bookerName,
-      bookerEmail: booking.bookerEmail,
-      bookerPhone: booking.bookerPhone || undefined,
+      bookerName,
+      bookerEmail,
+      bookerPhone: bookerPhone || undefined,
       serviceName: service?.name ?? 'Appointment',
-      date: formatDate(booking.date),
-      time: `${formatTime(booking.startTime)} – ${formatTime(booking.endTime)}`,
+      date: formatDate(date),
+      time: `${formatTime(startTime)} – ${formatTime(endTime)}`,
       confirmUrl,
       declineUrl,
     });
 
     const receivedEmail = buildAppointmentReceivedEmail({
-      bookerName: booking.bookerName,
+      bookerName,
       ownerName: owner.displayName,
     });
 
     await Promise.allSettled([
       sendEmail({ to: owner.email, subject: requestEmail.subject, html: requestEmail.html, from: FROM })
         .catch(err => console.error('[notify] failed to send request email to owner:', err)),
-      sendEmail({ to: booking.bookerEmail, subject: receivedEmail.subject, html: receivedEmail.html, from: FROM })
+      sendEmail({ to: bookerEmail, subject: receivedEmail.subject, html: receivedEmail.html, from: FROM })
         .catch(err => console.error('[notify] failed to send received email to booker:', err)),
     ]);
 
     return Response.json({ success: true });
   } catch (err) {
     console.error('[bookings/notify] Error:', err);
-    return Response.json({ error: 'Failed to send notifications' }, { status: 500 });
+    return Response.json({ error: 'Failed to create booking' }, { status: 500 });
   }
 }

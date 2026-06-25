@@ -35,10 +35,21 @@ function getInitialLocation(user: User): LocationValue {
   };
 }
 
+function normalizeSocialLinks(links: SocialLinks): SocialLinks {
+  return {
+    instagram: links.instagram?.trim() || undefined,
+    linkedin: links.linkedin?.trim() || undefined,
+    twitter: links.twitter?.trim() || undefined,
+    facebook: links.facebook?.trim() || undefined,
+    tiktok: links.tiktok?.trim() || undefined,
+  };
+}
+
 export default function ProfileForm({ uid, user }: Props) {
   const [isCompany, setIsCompany] = useState(user.isCompany);
   const [name, setName] = useState(getInitialName(user));
   const [phone, setPhone] = useState(user.phone ?? '');
+  const [showPhone, setShowPhone] = useState(user.showPhone ?? false);
   const [profession, setProfession] = useState(user.profession ?? '');
   const [otherProfession, setOtherProfession] = useState(
     user.profession && !PROFESSIONS.slice(0, -1).includes(user.profession as Profession)
@@ -55,18 +66,29 @@ export default function ProfileForm({ uid, user }: Props) {
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState('');
   const [subdomainCopied, setSubdomainCopied] = useState(false);
+  const [saved, setSaved] = useState({
+    isCompany: user.isCompany,
+    name: getInitialName(user),
+    phone: user.phone ?? '',
+    showPhone: user.showPhone ?? false,
+    profession: user.profession ?? '',
+    bio: user.bio ?? '',
+    socialLinks: normalizeSocialLinks(user.socialLinks ?? {}),
+    location: getInitialLocation(user),
+  });
 
   const effectiveProfession = profession === 'Other' ? otherProfession.trim() : profession;
 
   const isDirty =
-    isCompany !== user.isCompany ||
-    name !== getInitialName(user) ||
-    phone !== (user.phone ?? '') ||
-    effectiveProfession !== (user.profession ?? '') ||
-    bio !== (user.bio ?? '') ||
+    isCompany !== saved.isCompany ||
+    name.trim() !== saved.name ||
+    phone !== saved.phone ||
+    !!(phone && showPhone) !== saved.showPhone ||
+    effectiveProfession !== saved.profession ||
+    bio.trim() !== saved.bio ||
     profilePictureFile !== null ||
-    JSON.stringify(socialLinks) !== JSON.stringify(user.socialLinks ?? {}) ||
-    JSON.stringify(location) !== JSON.stringify(getInitialLocation(user));
+    JSON.stringify(normalizeSocialLinks(socialLinks)) !== JSON.stringify(saved.socialLinks) ||
+    JSON.stringify(location) !== JSON.stringify(saved.location);
 
   async function handleSave() {
     setError('');
@@ -94,6 +116,7 @@ export default function ProfileForm({ uid, user }: Props) {
         isCompany,
         companyName: isCompany ? nameValue : null,
         phone: phone || null,
+        showPhone: !!(phone && showPhone),
         profession: effectiveProfession || null,
         bio: bio.trim(),
         profilePicture: profilePicture || null,
@@ -114,6 +137,16 @@ export default function ProfileForm({ uid, user }: Props) {
 
       setProfilePictureUrl(profilePicture);
       setProfilePictureFile(null);
+      setSaved({
+        isCompany,
+        name: nameValue,
+        phone,
+        showPhone: !!(phone && showPhone),
+        profession: effectiveProfession,
+        bio: bio.trim(),
+        socialLinks: normalizeSocialLinks(socialLinks),
+        location,
+      });
       setSuccess(true);
       setTimeout(() => setSuccess(false), 3000);
     } catch {
@@ -124,20 +157,20 @@ export default function ProfileForm({ uid, user }: Props) {
   }
 
   function handleDiscard() {
-    setIsCompany(user.isCompany);
-    setName(getInitialName(user));
-    setPhone(user.phone ?? '');
-    setProfession(user.profession ?? '');
+    setIsCompany(saved.isCompany);
+    setName(saved.name);
+    setPhone(saved.phone);
+    setShowPhone(saved.showPhone);
+    setProfession(saved.profession);
     setOtherProfession(
-      user.profession && !PROFESSIONS.slice(0, -1).includes(user.profession as Profession)
-        ? user.profession
+      saved.profession && !PROFESSIONS.slice(0, -1).includes(saved.profession as Profession)
+        ? saved.profession
         : ''
     );
-    setBio(user.bio ?? '');
-    setProfilePictureUrl(user.profilePicture ?? '');
+    setBio(saved.bio);
     setProfilePictureFile(null);
-    setSocialLinks(user.socialLinks ?? {});
-    setLocation(getInitialLocation(user));
+    setSocialLinks(saved.socialLinks);
+    setLocation(saved.location);
     setError('');
     setSuccess(false);
   }
@@ -205,33 +238,60 @@ export default function ProfileForm({ uid, user }: Props) {
             </div>
 
             {/* 3. Phone */}
-            <div>
-              <label className="block text-[13px] font-medium text-[#1A1A2E] mb-1.5">Cell number</label>
-              <PhoneInput
-                defaultCountry="za"
-                value={phone}
-                onChange={setPhone}
-                style={{ width: '100%' }}
-                inputStyle={{
-                  width: '100%',
-                  height: '48px',
-                  fontSize: '14px',
-                  border: '1px solid #e5e7eb',
-                  borderRadius: '0 12px 12px 0',
-                  color: '#1A1A2E',
-                }}
-                countrySelectorStyleProps={{
-                  buttonStyle: {
+            <div className="flex flex-col gap-3">
+              <div>
+                <label className="block text-[13px] font-medium text-[#1A1A2E] mb-1.5">Cell number</label>
+                <PhoneInput
+                  defaultCountry="za"
+                  value={phone}
+                  onChange={v => { setPhone(v); if (!v) setShowPhone(false); }}
+                  style={{ width: '100%' }}
+                  inputStyle={{
+                    width: '100%',
                     height: '48px',
+                    fontSize: '14px',
                     border: '1px solid #e5e7eb',
-                    borderRight: 'none',
-                    borderRadius: '12px 0 0 12px',
-                    backgroundColor: '#fff',
-                    paddingLeft: '10px',
-                    paddingRight: '8px',
-                  },
-                }}
-              />
+                    borderRadius: '0 12px 12px 0',
+                    color: '#1A1A2E',
+                  }}
+                  countrySelectorStyleProps={{
+                    buttonStyle: {
+                      height: '48px',
+                      border: '1px solid #e5e7eb',
+                      borderRight: 'none',
+                      borderRadius: '12px 0 0 12px',
+                      backgroundColor: '#fff',
+                      paddingLeft: '10px',
+                      paddingRight: '8px',
+                    },
+                  }}
+                />
+              </div>
+              <div
+                className={`flex items-center justify-between px-4 py-3.5 rounded-xl border border-gray-100 transition-opacity ${
+                  phone.replace(/\D/g, '').length > 2 ? 'bg-gray-50 opacity-100' : 'bg-gray-50 opacity-40 pointer-events-none'
+                }`}
+              >
+                <div>
+                  <p className="text-[13px] font-medium text-[#1A1A2E]">Make number visible</p>
+                  <p className="text-[11px] text-gray-400 mt-0.5">Visible to everyone who visits your page</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowPhone(v => !v)}
+                  aria-checked={showPhone}
+                  role="switch"
+                  className={`relative w-11 h-6 rounded-full transition-colors focus:outline-none ${
+                    showPhone ? 'bg-[#1A1A2E]' : 'bg-gray-200'
+                  }`}
+                >
+                  <span
+                    className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
+                      showPhone ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
             </div>
 
             {/* 4. Profession */}
@@ -261,40 +321,7 @@ export default function ProfileForm({ uid, user }: Props) {
               />
             </div>
 
-            {/* 6. Location */}
-            <LocationForm value={location} onChange={setLocation} hideToggle />
-          </div>
-
-          {/* ── Right column: discovery ───────────────────────────────── */}
-          <div className="flex flex-col gap-7">
-            {/* 6b. Show location toggle */}
-            <div
-              className={`flex items-center justify-between px-4 py-3.5 rounded-xl border border-gray-100 transition-opacity ${
-                location.address ? 'bg-gray-50 opacity-100' : 'bg-gray-50 opacity-40 pointer-events-none'
-              }`}
-            >
-              <div>
-                <p className="text-[13px] font-medium text-[#1A1A2E]">Show location on profile</p>
-                <p className="text-[11px] text-gray-400 mt-0.5">Visible to everyone who visits your page</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => location.address && setLocation({ ...location, showLocation: !location.showLocation })}
-                aria-checked={location.showLocation}
-                role="switch"
-                className={`relative w-11 h-6 rounded-full transition-colors focus:outline-none ${
-                  location.showLocation ? 'bg-[#1A1A2E]' : 'bg-gray-200'
-                }`}
-              >
-                <span
-                  className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
-                    location.showLocation ? 'translate-x-5' : 'translate-x-0'
-                  }`}
-                />
-              </button>
-            </div>
-
-            {/* 7. Subdomain — read only */}
+            {/* 6. Subdomain — read only */}
             <div>
               <label className="block text-[13px] font-medium text-[#1A1A2E] mb-1.5">
                 Your subdomain
@@ -329,7 +356,41 @@ export default function ProfileForm({ uid, user }: Props) {
               </p>
             </div>
 
-            {/* 8. Social links */}
+          </div>
+
+          {/* ── Right column: discovery ───────────────────────────────── */}
+          <div className="flex flex-col gap-7">
+            {/* 6. Location */}
+            <LocationForm value={location} onChange={setLocation} hideToggle />
+
+            {/* 6b. Show location toggle */}
+            <div
+              className={`flex items-center justify-between px-4 py-3.5 rounded-xl border border-gray-100 transition-opacity ${
+                location.address ? 'bg-gray-50 opacity-100' : 'bg-gray-50 opacity-40 pointer-events-none'
+              }`}
+            >
+              <div>
+                <p className="text-[13px] font-medium text-[#1A1A2E]">Show location on profile</p>
+                <p className="text-[11px] text-gray-400 mt-0.5">Visible to everyone who visits your page</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => location.address && setLocation({ ...location, showLocation: !location.showLocation })}
+                aria-checked={location.showLocation}
+                role="switch"
+                className={`relative w-11 h-6 rounded-full transition-colors focus:outline-none ${
+                  location.showLocation ? 'bg-[#1A1A2E]' : 'bg-gray-200'
+                }`}
+              >
+                <span
+                  className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
+                    location.showLocation ? 'translate-x-5' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+            </div>
+
+            {/* 7. Social links */}
             <div>
               <label className="block text-[13px] font-medium text-[#1A1A2E] mb-3">Social links</label>
               <SocialLinksFormComponent value={socialLinks} onChange={setSocialLinks} />

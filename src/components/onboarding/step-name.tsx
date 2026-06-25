@@ -11,6 +11,10 @@ export default function StepName({ data, onNext, onBack, isFirst }: StepProps) {
   const [companyName, setCompanyName] = useState(data.companyName ?? '');
   const [phone, setPhone] = useState(data.phone ?? '');
   const [error, setError] = useState('');
+  const [showPhoneTooltip, setShowPhoneTooltip] = useState(false);
+
+  const phoneDigits = phone.replace(/\D/g, '');
+  const phoneEntered = phoneDigits.length > 2;
 
   function handleContinue() {
     if (!displayName.trim()) {
@@ -19,6 +23,10 @@ export default function StepName({ data, onNext, onBack, isFirst }: StepProps) {
     }
     if (isCompany && !companyName.trim()) {
       setError('Please enter your company name.');
+      return;
+    }
+    if (!phoneEntered) {
+      setError('Please enter your cell number.');
       return;
     }
     onNext({
@@ -88,9 +96,27 @@ export default function StepName({ data, onNext, onBack, isFirst }: StepProps) {
         )}
 
         <div>
-          <label className="block text-[13px] font-medium text-[#1A1A2E] mb-1.5">
-            Cell number
-          </label>
+          <div className="flex items-center gap-1.5 mb-1.5">
+            <label className="text-[13px] font-medium text-[#1A1A2E]">Cell number</label>
+            <div className="relative">
+              <button
+                type="button"
+                onMouseEnter={() => setShowPhoneTooltip(true)}
+                onMouseLeave={() => setShowPhoneTooltip(false)}
+                onFocus={() => setShowPhoneTooltip(true)}
+                onBlur={() => setShowPhoneTooltip(false)}
+                className="w-[18px] h-[18px] rounded-full bg-gray-100 flex items-center justify-center text-[10px] font-bold text-gray-400 hover:bg-[#E0F2FE] transition-colors"
+              >
+                i
+              </button>
+              {showPhoneTooltip && (
+                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-56 bg-[#1A1A2E] text-white text-[11px] leading-relaxed rounded-xl px-3 py-2.5 z-30 shadow-lg pointer-events-none">
+                  Your number won&apos;t appear on your public page by default. You can choose to show it under Profile settings.
+                  <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-[#1A1A2E]" />
+                </div>
+              )}
+            </div>
+          </div>
           <PhoneInput
             defaultCountry="za"
             value={phone}
@@ -134,7 +160,8 @@ export default function StepName({ data, onNext, onBack, isFirst }: StepProps) {
         <button
           type="button"
           onClick={handleContinue}
-          className="flex-1 py-3 rounded-xl bg-[#1A1A2E] text-white text-[14px] font-medium hover:bg-[#2a2a3e] transition-colors"
+          disabled={!displayName.trim() || (isCompany && !companyName.trim()) || !phoneEntered}
+          className="flex-1 py-3 rounded-xl bg-[#1A1A2E] text-white text-[14px] font-medium hover:bg-[#2a2a3e] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
           Continue
         </button>

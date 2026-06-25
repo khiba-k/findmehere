@@ -6,7 +6,6 @@ import { PhoneInput } from 'react-international-phone';
 import 'react-international-phone/style.css';
 import type { User } from '@/types/user.types';
 import type { Service } from '@/types/service.types';
-import { createBooking } from '@/lib/firebase/bookings.services';
 import type { BookingMeetingType } from '@/types/booking.types';
 
 function timeToMinutes(time: string): number {
@@ -60,31 +59,34 @@ export default function BookingFormStep({ user, service, date, slot, onConfirm, 
       const resolvedMeetingType: BookingMeetingType =
         service.meetingType === 'both' ? meetingType : (service.meetingType as BookingMeetingType);
 
-      await createBooking({
-        bookingId,
-        ownerUid: user.uid,
-        serviceId: service.serviceId,
-        bookerName: name.trim(),
-        bookerEmail: email.trim(),
-        bookerPhone: phone.trim(),
-        date,
-        startTime: slot,
-        endTime,
-        meetingType: resolvedMeetingType,
-        status: 'pending',
-        expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
-        createdAt: new Date(),
-      });
-
-      fetch('/api/bookings/notify', {
+      const res = await fetch('/api/bookings/notify', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ bookingId }),
-      }).catch(err => console.error('[booking] notify failed:', err));
+        body: JSON.stringify({
+          bookingId,
+          ownerUid: user.uid,
+          serviceId: service.serviceId,
+          bookerName: name.trim(),
+          bookerEmail: email.trim(),
+          bookerPhone: phone.trim(),
+          date,
+          startTime: slot,
+          endTime,
+          meetingType: resolvedMeetingType,
+          status: 'pending',
+          expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString(),
+          createdAt: new Date().toISOString(),
+        }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({})) as { error?: string };
+        throw new Error(data.error ?? 'Failed to create booking');
+      }
 
       onConfirm(email.trim());
-    } catch {
-      setError('Something went wrong. Please try again.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
       setSubmitting(false);
     }

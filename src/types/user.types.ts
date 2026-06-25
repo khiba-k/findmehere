@@ -23,6 +23,7 @@ export interface User {
   isCompany: boolean;
   companyName?: string;
   phone?: string;
+  showPhone?: boolean;
   profession?: string;
   bio?: string;
   profilePicture?: string;
