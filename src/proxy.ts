@@ -11,6 +11,11 @@ export function proxy(request: NextRequest) {
   const hostname = request.headers.get('host') ?? '';
   const url = request.nextUrl.clone();
 
+  // Skip middleware for ngrok URLs
+  if (hostname.includes('ngrok')) {
+    return NextResponse.next();
+  }
+
   // Extract subdomain
   // localhost:3000 → no subdomain
   // drmokoena.localhost:3000 → drmokoena
@@ -19,6 +24,7 @@ export function proxy(request: NextRequest) {
   const subdomain = hostname
     .replace(`.${mainDomain}`, '')
     .replace(mainDomain, '');
+
 
   // No subdomain or reserved — serve main app as normal
   if (!subdomain || RESERVED_SUBDOMAINS.includes(subdomain)) {

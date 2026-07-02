@@ -1,6 +1,7 @@
 export type Provider = 'google' | 'microsoft';
 export type MeetingType = 'inperson' | 'virtual' | 'both';
 export type CalendarProvider = 'google' | 'microsoft';
+export type SubscriptionStatus = 'active' | 'past_due' | 'cancelled' | 'inactive';
 
 export interface SocialLinks {
   instagram?: string;
@@ -38,4 +39,15 @@ export interface User {
   calendarRefreshToken?: string;
   calendarTokenExpiresAt?: number;
   socialLinks?: SocialLinks;
+  // Payment / subscription
+  subscriptionStatus?: SubscriptionStatus;
+  paystackCustomerCode?: string;
+  paystackSubscriptionCode?: string;
+  paystackEmailToken?: string;
+  nextPaymentDate?: string;
+  gracePeriodEndsAt?: string;
+  cardLast4?: string;
+  cardBrand?: string;
+  cardExpMonth?: string;
+  cardExpYear?: string;
 }
