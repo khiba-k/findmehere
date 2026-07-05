@@ -3,7 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 const MAIN_DOMAIN = process.env.NEXT_PUBLIC_MAIN_DOMAIN ?? 'localhost:3000';
 const RESERVED_SUBDOMAINS = ['www', 'app', 'api'];
 
-export function proxy(request: NextRequest) {
+export default function middleware(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith('/api/')) {
     return NextResponse.next();
   }
