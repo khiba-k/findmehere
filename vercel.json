@@ -1,0 +1,12 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/deactivate-cancelled",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/cron/deactivate-grace",
+      "schedule": "0 0 * * *"
+    }
+  ]
+}
