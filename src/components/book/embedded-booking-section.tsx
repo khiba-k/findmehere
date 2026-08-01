@@ -8,6 +8,7 @@ import DateServiceStep from './date-service-step';
 import SlotsStep from './slots-step';
 import BookingFormStep from './booking-form-step';
 import ConfirmationStep from './confirmation-step';
+import ThemedDatePicker from './themed-date-picker';
 
 function localToday(): string {
   const d = new Date();
@@ -91,14 +92,12 @@ export default function EmbeddedBookingSection({ user, availability, services, i
             <label className="block text-[11px] font-semibold text-[var(--t-text,#1A1A2E)]/40 uppercase tracking-widest mb-1.5">
               Date
             </label>
-            <input
-              type="date"
+            <ThemedDatePicker
               value={selectedDate}
               min={today}
               max={maxDate}
-              onChange={e => handleDateChange(e.target.value)}
+              onChange={handleDateChange}
               disabled={isPreview}
-              className="w-full border border-[var(--t-border,#e5e7eb)] rounded-[var(--t-radius,0.75rem)] px-3.5 py-2.5 text-[14px] text-[var(--t-text,#1A1A2E)] font-medium bg-white focus:outline-none focus:border-[var(--t-accent,#FF0064)] focus:ring-1 focus:ring-[var(--t-accent,#FF0064)] disabled:cursor-not-allowed"
             />
           </div>
         )}
