@@ -1,6 +1,6 @@
 'use client';
 
-import { Clock, MapPin, Video, Users } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import type { Service } from '@/types/service.types';
 
 function formatDuration(min: number): string {
@@ -14,12 +14,6 @@ function formatPrice(s: Service): string | null {
   if (s.isFree) return 'Free';
   if (s.price == null) return null;
   return `R${s.price.toLocaleString('en-ZA')}`;
-}
-
-function MeetingIcon({ type }: { type: Service['meetingType'] }) {
-  if (type === 'virtual') return <Video className="w-4 h-4" />;
-  if (type === 'inperson') return <MapPin className="w-4 h-4" />;
-  return <Users className="w-4 h-4" />;
 }
 
 interface Props {
@@ -43,39 +37,35 @@ export default function ServicesSection({ services, isPreview = false, onSelectS
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="flex flex-wrap justify-center gap-3">
           {services.map(service => {
             const price = formatPrice(service);
             return (
               <div
                 key={service.serviceId}
-                className="flex flex-col bg-white rounded-[var(--t-radius,1rem)] p-5 shadow-sm border border-[var(--t-border,#e5e7eb)]"
+                className="flex flex-col w-full max-w-[220px] sm:w-[calc(50%-0.375rem)] lg:w-[calc(33.333%-0.5rem)] bg-white rounded-[var(--t-radius,1rem)] p-3.5 shadow-sm border border-[var(--t-border,#e5e7eb)]"
               >
-                <div className="w-10 h-10 rounded-[var(--t-radius,1rem)] bg-[var(--t-section-bg,#E0F2FE)] flex items-center justify-center text-[var(--t-text,#1A1A2E)]/50 mb-4">
-                  <MeetingIcon type={service.meetingType} />
-                </div>
-
-                <p className="text-[15px] font-semibold text-[var(--t-text,#1A1A2E)] mb-1 leading-snug">
+                <p className="text-[13px] font-semibold text-[var(--t-text,#1A1A2E)] mb-1 leading-snug">
                   {service.name}
                 </p>
 
-                <div className="flex items-center gap-2 text-[12px] text-[var(--t-text,#1A1A2E)]/45 mb-5">
+                <div className="flex items-center gap-2 text-[11px] text-[var(--t-text,#1A1A2E)]/45 mb-3">
                   <span className="flex items-center gap-1">
-                    <Clock className="w-3 h-3" />
+                    <Clock className="w-2.5 h-2.5" />
                     {formatDuration(service.duration)}
                   </span>
                   {price && <span>· {price}</span>}
                 </div>
 
                 {isPreview ? (
-                  <span className="mt-auto w-full py-2.5 rounded-[var(--t-radius,1rem)] bg-[var(--t-accent,#1A1A2E)]/50 text-[var(--t-accent-text,#fff)] text-[13px] font-semibold text-center cursor-not-allowed">
+                  <span className="mt-auto w-full py-2 rounded-[var(--t-radius,1rem)] bg-[var(--t-accent,#1A1A2E)]/50 text-[var(--t-accent-text,#fff)] text-[12px] font-semibold text-center cursor-not-allowed">
                     Book Now
                   </span>
                 ) : (
                   <button
                     type="button"
                     onClick={() => onSelectService(service)}
-                    className="mt-auto w-full py-2.5 rounded-[var(--t-radius,1rem)] bg-[var(--t-accent,#1A1A2E)] text-[var(--t-accent-text,#fff)] text-[13px] font-semibold hover:opacity-90 transition-opacity"
+                    className="mt-auto w-full py-2 rounded-[var(--t-radius,1rem)] bg-[var(--t-accent,#1A1A2E)] text-[var(--t-accent-text,#fff)] text-[12px] font-semibold hover:opacity-90 transition-opacity"
                   >
                     Book Now
                   </button>

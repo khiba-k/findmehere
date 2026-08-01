@@ -46,7 +46,7 @@ export default function ContactSection({ ownerUid, ownerName, isPreview = false 
 
   return (
     <section id="contact" className="bg-[var(--t-section-bg,#E0F2FE)] px-6 sm:px-10 py-16 sm:py-20 scroll-mt-6">
-      <div className="max-w-md mx-auto">
+      <div className="max-w-sm mx-auto">
         <div className="text-center mb-10">
           <p className="text-[11px] font-semibold text-[var(--t-accent,#FF0064)] uppercase tracking-widest mb-2">
             Contact

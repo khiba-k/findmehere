@@ -2,7 +2,6 @@ import type { User } from '@/types/user.types';
 import type { Availability } from '@/types/availability.types';
 import type { Service } from '@/types/service.types';
 import { WEEK_DAYS, DAY_SHORT } from '@/types/availability.types';
-import ServicesSection from '@/components/public/services-section';
 import ServicesAndBooking from '@/components/public/services-and-booking';
 import ContactSection from '@/components/public/contact-section';
 import { SOCIAL_ICONS } from './social-icons';
@@ -135,11 +134,7 @@ export default function GreenTemplate({ user, availability, services, isPreview 
         </div>
       </div>
 
-      {isPreview ? (
-        <ServicesSection services={services} isPreview onSelectService={() => {}} />
-      ) : (
-        <ServicesAndBooking user={user} availability={availability} services={services} />
-      )}
+      <ServicesAndBooking user={user} availability={availability} services={services} isPreview={isPreview} />
 
       <ContactSection ownerUid={user.uid} ownerName={name} isPreview={isPreview} />
     </div>

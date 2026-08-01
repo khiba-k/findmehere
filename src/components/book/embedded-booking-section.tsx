@@ -37,11 +37,12 @@ interface Props {
   // Set when a service was picked from the Services section above — jumps
   // straight to slot selection instead of making them pick the service again.
   initialService?: Service | null;
+  isPreview?: boolean;
 }
 
 // Same booking flow as /book, but embedded as a section on the public hero
 // page instead of living on its own route — "Book Now" just scrolls here.
-export default function EmbeddedBookingSection({ user, availability, services, initialService }: Props) {
+export default function EmbeddedBookingSection({ user, availability, services, initialService, isPreview = false }: Props) {
   const today = localToday();
   const maxDate = addDays(today, 60);
 
@@ -70,7 +71,7 @@ export default function EmbeddedBookingSection({ user, availability, services, i
 
   return (
     <section id="book" className="bg-white px-6 sm:px-10 py-16 sm:py-20 scroll-mt-6">
-      <div className="max-w-sm mx-auto">
+      <div className={`max-w-sm mx-auto ${isPreview ? 'pointer-events-none select-none opacity-70' : ''}`}>
         {/* Section heading */}
         {step < 4 && (
           <div className="text-center mb-8">
@@ -96,7 +97,8 @@ export default function EmbeddedBookingSection({ user, availability, services, i
               min={today}
               max={maxDate}
               onChange={e => handleDateChange(e.target.value)}
-              className="w-full border border-[var(--t-border,#e5e7eb)] rounded-[var(--t-radius,0.75rem)] px-3.5 py-2.5 text-[14px] text-[var(--t-text,#1A1A2E)] font-medium bg-white focus:outline-none focus:border-[var(--t-accent,#FF0064)] focus:ring-1 focus:ring-[var(--t-accent,#FF0064)]"
+              disabled={isPreview}
+              className="w-full border border-[var(--t-border,#e5e7eb)] rounded-[var(--t-radius,0.75rem)] px-3.5 py-2.5 text-[14px] text-[var(--t-text,#1A1A2E)] font-medium bg-white focus:outline-none focus:border-[var(--t-accent,#FF0064)] focus:ring-1 focus:ring-[var(--t-accent,#FF0064)] disabled:cursor-not-allowed"
             />
           </div>
         )}
