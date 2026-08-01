@@ -53,9 +53,14 @@ export default function BuffayTemplate({ user, availability, services, isPreview
 
       <div className="relative z-[2] max-w-[420px] mx-auto px-6 pt-10 pb-12 flex flex-col items-center">
         <div
-          className="w-24 h-24 rounded-full border-4 border-[#FFD166] bg-[#F4C2C2] flex items-center justify-center font-[family-name:var(--font-pacifico)] text-[32px] text-[#7A4F3A] mb-4 outline outline-[6px] outline-[#FFF8E7]"
+          className="w-24 h-24 rounded-full overflow-hidden border-4 border-[#FFD166] bg-[#F4C2C2] flex items-center justify-center font-[family-name:var(--font-pacifico)] text-[32px] text-[#7A4F3A] mb-4 outline outline-[6px] outline-[#FFF8E7]"
         >
-          {initials}
+          {user.profilePicture ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={user.profilePicture} alt={name} className="w-full h-full object-cover" />
+          ) : (
+            initials
+          )}
         </div>
 
         <div className="bg-[#A8D8A8] text-[#2D6A4F] text-[12px] font-bold px-3.5 py-1 rounded-full tracking-wide mb-2.5 uppercase">

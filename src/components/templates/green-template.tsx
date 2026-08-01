@@ -50,8 +50,13 @@ export default function GreenTemplate({ user, availability, services, isPreview 
 
       <div className="relative z-[1] max-w-[420px] mx-auto pt-12 pb-12 pr-8 pl-10">
         <div className="flex items-start gap-5 mb-7">
-          <div className="w-20 h-20 rounded shrink-0 bg-[#3D2314] flex items-center justify-center font-[family-name:var(--font-playfair)] font-bold text-[26px] text-[#FDF8F5]">
-            {initials}
+          <div className="w-20 h-20 rounded shrink-0 overflow-hidden bg-[#3D2314] flex items-center justify-center font-[family-name:var(--font-playfair)] font-bold text-[26px] text-[#FDF8F5]">
+            {user.profilePicture ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={user.profilePicture} alt={name} className="w-full h-full object-cover" />
+            ) : (
+              initials
+            )}
           </div>
           <div className="flex flex-col justify-center pt-1">
             <div className="text-[10px] font-medium tracking-[0.16em] uppercase text-[#C4956A] mb-1.5">
