@@ -50,20 +50,20 @@ export default function TemplateSwitcher({ user, availability, services }: Props
 
   return (
     <div>
-      <div className="sticky top-0 z-40 bg-white border-b border-[#E5E5E5] px-5 py-4">
-        <div className="flex items-center justify-center gap-4 max-w-3xl mx-auto flex-wrap">
+      <div className="sticky top-0 z-40 bg-white border-b border-[#E5E5E5] px-5 py-2.5">
+        <div className="flex items-center justify-center gap-2.5 max-w-3xl mx-auto flex-wrap">
           {TEMPLATES.map(t => (
             <TemplateThumbnail key={t} template={t} selected={selected === t} onClick={() => setSelected(t)} />
           ))}
 
           {isDirty && (
-            <div className="flex items-center gap-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#FF0064]" aria-label="Unsaved changes" />
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF0064]" aria-label="Unsaved changes" />
               <button
                 type="button"
                 onClick={handleSave}
                 disabled={saving}
-                className="px-4 py-2 rounded-xl bg-[#FF0064] text-white text-[13px] font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
+                className="px-3 py-1.5 rounded-lg bg-[#FF0064] text-white text-[12px] font-semibold hover:opacity-90 transition-opacity disabled:opacity-50"
               >
                 {saving ? 'Saving…' : 'Save template'}
               </button>
@@ -71,7 +71,7 @@ export default function TemplateSwitcher({ user, availability, services }: Props
           )}
 
           {!isDirty && saved && (
-            <span className="text-[13px] font-semibold text-green-600">Saved!</span>
+            <span className="text-[12px] font-semibold text-green-600">Saved!</span>
           )}
         </div>
       </div>

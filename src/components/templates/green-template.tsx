@@ -108,35 +108,42 @@ export default function GreenTemplate({ user, availability, services, isPreview 
           )}
         </div>
 
-        <div className="flex items-center justify-between">
-          <div className="flex gap-2.5">
-            {activeSocials.map(({ key, Icon }) =>
-              isPreview ? (
-                <span key={key} className="w-[30px] h-[30px] rounded-sm bg-[#F0E6DC]/60 flex items-center justify-center text-[#3D2314]/40 cursor-not-allowed">
-                  <Icon className="w-3.5 h-3.5" />
-                </span>
-              ) : (
-                <a
-                  key={key}
-                  href={socialLinks![key]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-[30px] h-[30px] rounded-sm bg-[#F0E6DC] flex items-center justify-center text-[#3D2314] hover:opacity-70 transition-opacity"
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                </a>
-              )
-            )}
-          </div>
-          <div className="text-[10px] text-[#C4956A] tracking-[0.08em] uppercase font-medium">
-            FindMeHere
-          </div>
+        <div className="flex gap-2.5">
+          {activeSocials.map(({ key, Icon }) =>
+            isPreview ? (
+              <span key={key} className="w-[30px] h-[30px] rounded-sm bg-[#F0E6DC]/60 flex items-center justify-center text-[#3D2314]/40 cursor-not-allowed">
+                <Icon className="w-3.5 h-3.5" />
+              </span>
+            ) : (
+              <a
+                key={key}
+                href={socialLinks![key]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-[30px] h-[30px] rounded-sm bg-[#F0E6DC] flex items-center justify-center text-[#3D2314] hover:opacity-70 transition-opacity"
+              >
+                <Icon className="w-3.5 h-3.5" />
+              </a>
+            )
+          )}
         </div>
       </div>
 
       <ServicesAndBooking user={user} availability={availability} services={services} isPreview={isPreview} />
 
       <ContactSection ownerUid={user.uid} ownerName={name} isPreview={isPreview} />
+
+      <div className="text-[10px] text-[#C4956A] tracking-[0.08em] uppercase font-medium text-center px-6 py-8">
+        Powered by{' '}
+        <a
+          href="https://findmehere.co.za/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#3D2314] underline hover:opacity-70 transition-opacity"
+        >
+          FindMeHere
+        </a>
+      </div>
     </div>
   );
 }

@@ -136,14 +136,24 @@ export default function GellerTemplate({ user, availability, services, isPreview
           </div>
         )}
 
-        <div className="font-[family-name:var(--font-jost)] text-[10px] text-[#B8A48A] text-center tracking-[0.1em] uppercase">
-          Powered by <span className="text-[#C0392B]">FindMeHere</span> · Get your own page
-        </div>
       </div>
 
       <ServicesAndBooking user={user} availability={availability} services={services} isPreview={isPreview} />
 
       <ContactSection ownerUid={user.uid} ownerName={name} isPreview={isPreview} />
+
+      <div className="font-[family-name:var(--font-jost)] text-[10px] text-[#B8A48A] text-center tracking-[0.1em] uppercase px-6 py-8">
+        Powered by{' '}
+        <a
+          href="https://findmehere.co.za/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#C0392B] underline hover:opacity-80 transition-opacity"
+        >
+          FindMeHere
+        </a>{' '}
+        · Get your own page
+      </div>
 
       <div className="bg-[#2C1810] h-[3px] w-full" />
     </div>

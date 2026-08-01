@@ -25,20 +25,20 @@ export default function TemplateThumbnail({ template, selected, onClick }: Props
     <button
       type="button"
       onClick={onClick}
-      className={`flex flex-col items-center gap-3 px-5 py-4 rounded-2xl bg-white border-2 transition-colors duration-200 ${
+      className={`flex flex-col items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white border-2 transition-colors duration-200 ${
         selected ? 'border-[#FF0064]' : 'border-[#E5E5E5]'
       }`}
     >
-      <div className="flex gap-1.5">
+      <div className="flex gap-1">
         {swatches.map((color, i) => (
           <span
             key={i}
-            className="w-5 h-5 rounded-full border border-black/5"
+            className="w-3.5 h-3.5 rounded-full border border-black/5"
             style={{ backgroundColor: color }}
           />
         ))}
       </div>
-      <span className="text-[13px] font-semibold text-[#1A1A2E]">{TEMPLATE_LABELS[template]}</span>
+      <span className="text-[11px] font-semibold text-[#1A1A2E]">{TEMPLATE_LABELS[template]}</span>
     </button>
   );
 }

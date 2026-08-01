@@ -129,14 +129,24 @@ export default function BuffayTemplate({ user, availability, services, isPreview
           </div>
         )}
 
-        <div className="text-[11px] text-[#B8A48A] text-center font-semibold tracking-wide">
-          Powered by <span className="text-[#A8D8A8]">FindMeHere</span> · Get your own page
-        </div>
       </div>
 
       <ServicesAndBooking user={user} availability={availability} services={services} isPreview={isPreview} />
 
       <ContactSection ownerUid={user.uid} ownerName={name} isPreview={isPreview} />
+
+      <div className="text-[11px] text-[#B8A48A] text-center font-semibold tracking-wide px-6 py-8">
+        Powered by{' '}
+        <a
+          href="https://findmehere.co.za/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#A8D8A8] underline hover:opacity-80 transition-opacity"
+        >
+          FindMeHere
+        </a>{' '}
+        · Get your own page
+      </div>
     </div>
   );
 }
