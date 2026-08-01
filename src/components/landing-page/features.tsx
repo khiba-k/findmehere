@@ -1,31 +1,25 @@
 const features = [
   {
-    icon: "📅",
     title: "Calendar sync",
     desc: "Reads your Google or Outlook calendar in real time. Clients only see genuinely open slots.",
   },
   {
-    icon: "🔗",
     title: "Your own subdomain",
     desc: "yourname.findmehere.co.za — a real web address that's yours, not a generic booking link.",
   },
   {
-    icon: "🌐",
     title: "Your own mini-website",
     desc: "A full public page with your photo, bio, services, and pricing. No developer needed.",
   },
   {
-    icon: "✉️",
     title: "Contact form",
     desc: "Not ready to book? Clients can send you a message directly from your page.",
   },
   {
-    icon: "🔔",
     title: "Automatic confirmations",
     desc: "Both you and your client get a confirmation email the moment a booking is made.",
   },
   {
-    icon: "🗓️",
     title: "Appointment management",
     desc: "Confirm, decline, and track all your bookings in one place. Stay on top of your schedule.",
   },
@@ -52,7 +46,6 @@ export default function Features() {
             key={feat.title}
             className="bg-white/5 border border-white/[0.08] rounded-2xl p-6 hover:bg-white/[0.08] hover:border-[#0BBFB0]/30 transition-all duration-200"
           >
-            <div className="text-[28px] mb-3.5">{feat.icon}</div>
             <h4 className="font-clash text-[17px] font-semibold text-white mb-2">
               {feat.title}
             </h4>
