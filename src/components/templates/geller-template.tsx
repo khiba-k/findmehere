@@ -46,6 +46,10 @@ export default function GellerTemplate({ user, availability, services, isPreview
     >
       <div className="bg-[#2C1810] h-1.5 w-full" />
 
+      <div className="fixed top-4 left-4 z-50 w-11 h-11 rounded-full border border-[#2C1810] bg-[#2C1810] flex items-center justify-center font-[family-name:var(--font-cormorant)] font-semibold text-[14px] text-[#FAF7F2] shadow-md">
+        {initials}
+      </div>
+
       <div className="max-w-[420px] mx-auto px-8 py-12 flex flex-col items-center">
         <div className="w-[88px] h-[88px] rounded-full border-2 border-[#2C1810] bg-[#2C1810] flex items-center justify-center font-[family-name:var(--font-cormorant)] font-semibold text-[28px] text-[#FAF7F2] mb-5">
           {initials}

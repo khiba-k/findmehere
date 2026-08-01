@@ -44,6 +44,10 @@ export default function GreenTemplate({ user, availability, services, isPreview 
         {firstInitial}
       </div>
 
+      <div className="fixed top-4 left-4 z-50 w-11 h-11 rounded shrink-0 bg-[#3D2314] flex items-center justify-center font-[family-name:var(--font-playfair)] font-bold text-[14px] text-[#FDF8F5] shadow-md">
+        {initials}
+      </div>
+
       <div className="relative z-[1] max-w-[420px] mx-auto pt-12 pb-12 pr-8 pl-10">
         <div className="flex items-start gap-5 mb-7">
           <div className="w-20 h-20 rounded shrink-0 bg-[#3D2314] flex items-center justify-center font-[family-name:var(--font-playfair)] font-bold text-[26px] text-[#FDF8F5]">

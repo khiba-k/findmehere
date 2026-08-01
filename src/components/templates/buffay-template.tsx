@@ -34,6 +34,10 @@ export default function BuffayTemplate({ user, availability, services, isPreview
       className="font-[family-name:var(--font-nunito)] bg-[#FFF8E7] min-h-screen relative overflow-hidden"
       style={themeVarsStyle(TEMPLATE_THEMES.buffay)}
     >
+      <div className="fixed top-4 left-4 z-50 w-12 h-12 rounded-full border-2 border-[#FFD166] bg-[#F4C2C2] flex items-center justify-center font-[family-name:var(--font-pacifico)] text-[15px] text-[#7A4F3A] shadow-md">
+        {initials}
+      </div>
+
       <div
         className="absolute -top-[60px] -right-[60px] w-[220px] h-[220px] bg-[#FFD166] opacity-40"
         style={{ borderRadius: '60% 40% 70% 30% / 50% 60% 40% 50%' }}
