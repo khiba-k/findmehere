@@ -21,14 +21,17 @@ export async function createUser(user: User): Promise<void> {
 
 export async function getUserById(uid: string): Promise<User | null> {
   const snap = await getDoc(doc(db, COLLECTION, uid));
-  return snap.exists() ? (snap.data() as User) : null;
+  // Doc ID is always the Firebase Auth UID, but some writes (e.g.
+  // signInWithGoogle) don't include uid in the payload — fall back to it.
+  return snap.exists() ? ({ uid: snap.id, ...snap.data() } as User) : null;
 }
 
 export async function getUserBySubdomain(subdomain: string): Promise<User | null> {
   const q = query(collection(db, COLLECTION), where('subdomain', '==', subdomain));
   const snap = await getDocs(q);
   if (snap.empty) return null;
-  return snap.docs[0].data() as User;
+  const d = snap.docs[0];
+  return { uid: d.id, ...d.data() } as User;
 }
 
 export async function updateUser(uid: string, data: Partial<User>): Promise<void> {
