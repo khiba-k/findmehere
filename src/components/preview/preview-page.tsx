@@ -8,7 +8,8 @@ import { getAvailabilityByUid } from '@/lib/firebase/availability.services';
 import { getServicesByOwner } from '@/lib/firebase/services.services';
 import type { User } from '@/types/user.types';
 import type { Availability } from '@/types/availability.types';
-import HeroPage from '@/components/public/hero-page';
+import type { Service } from '@/types/service.types';
+import TemplateSwitcher from './template-switcher';
 import PreviewBanner from './preview-banner';
 
 function Spinner() {
@@ -35,7 +36,7 @@ function PreviewLoader({ uid }: { uid: string }) {
   const [loading, setLoading] = useState(true);
   const [user, setUser] = useState<User | null>(null);
   const [availability, setAvailability] = useState<Availability | null>(null);
-  const [hasServices, setHasServices] = useState(false);
+  const [services, setServices] = useState<Service[]>([]);
 
   useEffect(() => {
     Promise.all([
@@ -43,10 +44,10 @@ function PreviewLoader({ uid }: { uid: string }) {
       getAvailabilityByUid(uid),
       getServicesByOwner(uid),
     ])
-      .then(([userResult, availabilityResult, services]) => {
+      .then(([userResult, availabilityResult, servicesResult]) => {
         setUser(userResult);
         setAvailability(availabilityResult);
-        setHasServices(services.length > 0);
+        setServices(servicesResult);
       })
       .finally(() => setLoading(false));
   }, [uid]);
@@ -66,7 +67,7 @@ function PreviewLoader({ uid }: { uid: string }) {
   const checks = {
     profile: !!(user.displayName?.trim() && user.bio?.trim()),
     availability: hasEnabledDay,
-    services: hasServices,
+    services: services.length > 0,
   };
 
   return (
@@ -77,7 +78,7 @@ function PreviewLoader({ uid }: { uid: string }) {
         checks={checks}
         alreadyPublished={user.isActive}
       />
-      <HeroPage user={user} availability={availability} isPreview />
+      <TemplateSwitcher user={user} availability={availability} services={services} />
     </div>
   );
 }

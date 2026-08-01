@@ -42,29 +42,29 @@ export default function ContactSection({ ownerUid, ownerName, isPreview = false 
   }
 
   const inputClass =
-    'w-full px-4 py-3 rounded-xl border border-gray-200 bg-white text-[14px] text-[#1A1A2E] placeholder-gray-300 focus:outline-none focus:border-[#FF0064] focus:ring-1 focus:ring-[#FF0064] transition-colors disabled:bg-gray-50 disabled:text-gray-400';
+    'w-full px-4 py-3 rounded-[var(--t-radius,0.75rem)] border border-[var(--t-border,#e5e7eb)] bg-white text-[14px] text-[var(--t-text,#1A1A2E)] placeholder-gray-300 focus:outline-none focus:border-[var(--t-accent,#FF0064)] focus:ring-1 focus:ring-[var(--t-accent,#FF0064)] transition-colors disabled:bg-gray-50 disabled:text-gray-400';
 
   return (
-    <section id="contact" className="bg-[#E0F2FE] px-6 sm:px-10 py-16 sm:py-20 scroll-mt-6">
+    <section id="contact" className="bg-[var(--t-section-bg,#E0F2FE)] px-6 sm:px-10 py-16 sm:py-20 scroll-mt-6">
       <div className="max-w-md mx-auto">
         <div className="text-center mb-10">
-          <p className="text-[11px] font-semibold text-[#FF0064] uppercase tracking-widest mb-2">
+          <p className="text-[11px] font-semibold text-[var(--t-accent,#FF0064)] uppercase tracking-widest mb-2">
             Contact
           </p>
-          <h2 className="font-clash font-bold text-[26px] sm:text-[30px] text-[#1A1A2E]">
+          <h2 className="font-[family-name:var(--t-display-font,var(--font-clash))] font-bold text-[26px] sm:text-[30px] text-[var(--t-text,#1A1A2E)]">
             Get in touch
           </h2>
         </div>
 
         {sent ? (
           <div className="text-center py-8">
-            <p className="text-[16px] font-semibold text-[#1A1A2E] mb-1">Message sent!</p>
-            <p className="text-[14px] text-[#1A1A2E]/50">{ownerName} will get back to you soon.</p>
+            <p className="text-[16px] font-semibold text-[var(--t-text,#1A1A2E)] mb-1">Message sent!</p>
+            <p className="text-[14px] text-[var(--t-text,#1A1A2E)]/50">{ownerName} will get back to you soon.</p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
-              <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
+              <label className="block text-[12px] font-medium text-[var(--t-text,#1A1A2E)]/50 mb-1.5">
                 Your name
               </label>
               <input
@@ -79,7 +79,7 @@ export default function ContactSection({ ownerUid, ownerName, isPreview = false 
             </div>
 
             <div>
-              <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
+              <label className="block text-[12px] font-medium text-[var(--t-text,#1A1A2E)]/50 mb-1.5">
                 Email
               </label>
               <input
@@ -94,8 +94,8 @@ export default function ContactSection({ ownerUid, ownerName, isPreview = false 
             </div>
 
             <div>
-              <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
-                Phone <span className="text-[#1A1A2E]/30">(optional)</span>
+              <label className="block text-[12px] font-medium text-[var(--t-text,#1A1A2E)]/50 mb-1.5">
+                Phone <span className="text-[var(--t-text,#1A1A2E)]/30">(optional)</span>
               </label>
               <PhoneInput
                 defaultCountry="za"
@@ -107,17 +107,17 @@ export default function ContactSection({ ownerUid, ownerName, isPreview = false 
                   width: '100%',
                   height: '48px',
                   fontSize: '14px',
-                  border: '1px solid #e5e7eb',
-                  borderRadius: '0 12px 12px 0',
-                  color: '#1A1A2E',
+                  border: '1px solid var(--t-border, #e5e7eb)',
+                  borderRadius: '0 var(--t-radius, 12px) var(--t-radius, 12px) 0',
+                  color: 'var(--t-text, #1A1A2E)',
                   backgroundColor: isPreview ? '#f9fafb' : '#fff',
                 }}
                 countrySelectorStyleProps={{
                   buttonStyle: {
                     height: '48px',
-                    border: '1px solid #e5e7eb',
+                    border: '1px solid var(--t-border, #e5e7eb)',
                     borderRight: 'none',
-                    borderRadius: '12px 0 0 12px',
+                    borderRadius: 'var(--t-radius, 12px) 0 0 var(--t-radius, 12px)',
                     backgroundColor: isPreview ? '#f9fafb' : '#fff',
                     paddingLeft: '10px',
                     paddingRight: '8px',
@@ -127,7 +127,7 @@ export default function ContactSection({ ownerUid, ownerName, isPreview = false 
             </div>
 
             <div>
-              <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
+              <label className="block text-[12px] font-medium text-[var(--t-text,#1A1A2E)]/50 mb-1.5">
                 Subject
               </label>
               <input
@@ -142,7 +142,7 @@ export default function ContactSection({ ownerUid, ownerName, isPreview = false 
             </div>
 
             <div>
-              <label className="block text-[12px] font-medium text-[#1A1A2E]/50 mb-1.5">
+              <label className="block text-[12px] font-medium text-[var(--t-text,#1A1A2E)]/50 mb-1.5">
                 Message
               </label>
               <textarea
@@ -161,7 +161,7 @@ export default function ContactSection({ ownerUid, ownerName, isPreview = false 
             <button
               type="submit"
               disabled={isPreview || submitting}
-              className="mt-2 w-full py-3.5 rounded-2xl bg-[#FF0064] text-white text-[14px] font-semibold hover:opacity-90 transition-opacity shadow-lg flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
+              className="mt-2 w-full py-3.5 rounded-[var(--t-radius,1rem)] bg-[var(--t-accent,#FF0064)] text-[var(--t-accent-text,#fff)] text-[14px] font-semibold hover:opacity-90 transition-opacity shadow-lg flex items-center justify-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Send className="w-4 h-4" />
               {submitting ? 'Sending…' : 'Send message'}

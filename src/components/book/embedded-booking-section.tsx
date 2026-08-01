@@ -74,20 +74,20 @@ export default function EmbeddedBookingSection({ user, availability, services, i
         {/* Section heading */}
         {step < 4 && (
           <div className="text-center mb-8">
-            <p className="text-[11px] font-semibold text-[#FF0064] uppercase tracking-widest mb-2">
+            <p className="text-[11px] font-semibold text-[var(--t-accent,#FF0064)] uppercase tracking-widest mb-2">
               Booking
             </p>
-            <h2 className="font-clash font-bold text-[26px] text-[#1A1A2E] mb-2">
+            <h2 className="font-[family-name:var(--t-display-font,var(--font-clash))] font-bold text-[26px] text-[var(--t-text,#1A1A2E)] mb-2">
               Book a time with {ownerName}
             </h2>
-            <p className="text-[13px] text-[#1A1A2E]/45">Pick a date to see available services</p>
+            <p className="text-[13px] text-[var(--t-text,#1A1A2E)]/45">Pick a date to see available services</p>
           </div>
         )}
 
         {/* Date picker */}
         {step < 4 && (
-          <div className="bg-[#E0F2FE]/40 border border-[#E0F2FE] rounded-2xl px-4 py-4 mb-6">
-            <label className="block text-[11px] font-semibold text-[#1A1A2E]/40 uppercase tracking-widest mb-1.5">
+          <div className="bg-[var(--t-section-bg,#E0F2FE)]/40 border border-[var(--t-section-bg,#E0F2FE)] rounded-[var(--t-radius,1rem)] px-4 py-4 mb-6">
+            <label className="block text-[11px] font-semibold text-[var(--t-text,#1A1A2E)]/40 uppercase tracking-widest mb-1.5">
               Date
             </label>
             <input
@@ -96,7 +96,7 @@ export default function EmbeddedBookingSection({ user, availability, services, i
               min={today}
               max={maxDate}
               onChange={e => handleDateChange(e.target.value)}
-              className="w-full border border-gray-200 rounded-xl px-3.5 py-2.5 text-[14px] text-[#1A1A2E] font-medium bg-white focus:outline-none focus:border-[#FF0064] focus:ring-1 focus:ring-[#FF0064]"
+              className="w-full border border-[var(--t-border,#e5e7eb)] rounded-[var(--t-radius,0.75rem)] px-3.5 py-2.5 text-[14px] text-[var(--t-text,#1A1A2E)] font-medium bg-white focus:outline-none focus:border-[var(--t-accent,#FF0064)] focus:ring-1 focus:ring-[var(--t-accent,#FF0064)]"
             />
           </div>
         )}

@@ -68,8 +68,8 @@ export default function DateServiceStep({
               key={day}
               className={`w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold select-none ${
                 active
-                  ? 'bg-[#1A1A2E] text-white'
-                  : 'bg-gray-100 text-[#1A1A2E]/20'
+                  ? 'bg-[var(--t-text,#1A1A2E)] text-white'
+                  : 'bg-gray-100 text-[var(--t-text,#1A1A2E)]/20'
               }`}
             >
               {DAY_SHORT[day].charAt(0)}
@@ -80,11 +80,11 @@ export default function DateServiceStep({
 
       {/* Unavailability message */}
       {selectedDate && !isWorkingDay && (
-        <div className="bg-[#E0F2FE]/50 rounded-2xl px-4 py-4 mb-6">
-          <p className="text-[13px] text-[#1A1A2E]/60 font-medium mb-1">
+        <div className="bg-[var(--t-section-bg,#E0F2FE)]/50 rounded-[var(--t-radius,1rem)] px-4 py-4 mb-6">
+          <p className="text-[13px] text-[var(--t-text,#1A1A2E)]/60 font-medium mb-1">
             {name} is not available on this day.
           </p>
-          <p className="text-[12px] text-[#1A1A2E]/40">
+          <p className="text-[12px] text-[var(--t-text,#1A1A2E)]/40">
             Available:{' '}
             {enabledDays.map(d => DAY_SHORT[d]).join(' · ')}
           </p>
@@ -94,12 +94,12 @@ export default function DateServiceStep({
       {/* Services */}
       {services.length === 0 ? (
         <div className="flex flex-col items-center py-10 text-center">
-          <Clock className="w-8 h-8 text-[#1A1A2E]/15 mb-3" />
-          <p className="text-[13px] text-[#1A1A2E]/40">No services available yet.</p>
+          <Clock className="w-8 h-8 text-[var(--t-text,#1A1A2E)]/15 mb-3" />
+          <p className="text-[13px] text-[var(--t-text,#1A1A2E)]/40">No services available yet.</p>
         </div>
       ) : (
         <>
-          <p className="text-[11px] font-semibold text-[#1A1A2E]/30 uppercase tracking-widest mb-3">
+          <p className="text-[11px] font-semibold text-[var(--t-text,#1A1A2E)]/30 uppercase tracking-widest mb-3">
             Select a service
           </p>
           <div className="space-y-2.5">
@@ -112,27 +112,27 @@ export default function DateServiceStep({
                   type="button"
                   disabled={disabled}
                   onClick={() => onServiceSelect(service)}
-                  className={`w-full flex items-center gap-3.5 p-4 rounded-2xl border text-left transition-all ${
+                  className={`w-full flex items-center gap-3.5 p-4 rounded-[var(--t-radius,1rem)] border text-left transition-all ${
                     disabled
                       ? 'border-gray-100 bg-gray-50/40 opacity-40 cursor-not-allowed'
-                      : 'border-gray-100 bg-white hover:border-[#FF0064]/30 hover:bg-[#FF0064]/5 active:scale-[0.99]'
+                      : 'border-[var(--t-border,#f3f4f6)] bg-white hover:border-[var(--t-accent,#FF0064)]/30 hover:bg-[var(--t-accent,#FF0064)]/5 active:scale-[0.99]'
                   }`}
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#E0F2FE] flex items-center justify-center text-[#1A1A2E]/50 shrink-0">
+                  <div className="w-10 h-10 rounded-[var(--t-radius,0.75rem)] bg-[var(--t-section-bg,#E0F2FE)] flex items-center justify-center text-[var(--t-text,#1A1A2E)]/50 shrink-0">
                     <MeetingIcon type={service.meetingType} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-[14px] font-semibold text-[#1A1A2E] truncate">{service.name}</p>
+                    <p className="text-[14px] font-semibold text-[var(--t-text,#1A1A2E)] truncate">{service.name}</p>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="flex items-center gap-1 text-[11px] text-[#1A1A2E]/40">
+                      <span className="flex items-center gap-1 text-[11px] text-[var(--t-text,#1A1A2E)]/40">
                         <Clock className="w-3 h-3" />
                         {formatDuration(service.duration)}
                       </span>
-                      {price && <span className="text-[11px] text-[#1A1A2E]/30">·</span>}
-                      {price && <span className="text-[11px] font-medium text-[#1A1A2E]/50">{price}</span>}
+                      {price && <span className="text-[11px] text-[var(--t-text,#1A1A2E)]/30">·</span>}
+                      {price && <span className="text-[11px] font-medium text-[var(--t-text,#1A1A2E)]/50">{price}</span>}
                     </div>
                   </div>
-                  <div className="text-[#1A1A2E]/20 text-[11px] font-semibold shrink-0">›</div>
+                  <div className="text-[var(--t-text,#1A1A2E)]/20 text-[11px] font-semibold shrink-0">›</div>
                 </button>
               );
             })}

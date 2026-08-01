@@ -1,4 +1,12 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Plus_Jakarta_Sans,
+  Pacifico,
+  Nunito,
+  Cormorant_Garamond,
+  Jost,
+  Playfair_Display,
+  DM_Sans,
+} from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
@@ -6,6 +14,49 @@ import "./globals.css";
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
+  display: "swap",
+});
+
+// Template fonts — used by the public page templates (Buffay, Geller, Green)
+const pacifico = Pacifico({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-pacifico",
+  display: "swap",
+});
+
+const nunito = Nunito({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  variable: "--font-nunito",
+  display: "swap",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const jost = Jost({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-jost",
+  display: "swap",
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "700", "900"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -33,7 +84,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${jakarta.variable} ${clash.variable} font-jakarta antialiased`}>
+      <body
+        className={`${jakarta.variable} ${clash.variable} ${pacifico.variable} ${nunito.variable} ${cormorantGaramond.variable} ${jost.variable} ${playfairDisplay.variable} ${dmSans.variable} font-jakarta antialiased`}
+      >
         {children}
       </body>
     </html>

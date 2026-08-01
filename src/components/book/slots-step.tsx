@@ -62,31 +62,31 @@ export default function SlotsStep({ uid, date, service, onSlotSelect, onBack }: 
       <button
         type="button"
         onClick={onBack}
-        className="flex items-center gap-1.5 text-[#1A1A2E]/40 text-[13px] mb-5 hover:text-[#1A1A2E]/70 transition-colors"
+        className="flex items-center gap-1.5 text-[var(--t-text,#1A1A2E)]/40 text-[13px] mb-5 hover:text-[var(--t-text,#1A1A2E)]/70 transition-colors"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         Back
       </button>
 
       <div className="mb-5">
-        <p className="font-clash font-bold text-[18px] text-[#1A1A2E] mb-0.5">{service.name}</p>
-        <p className="text-[12px] text-[#1A1A2E]/40">{formatDate(date)}</p>
+        <p className="font-[family-name:var(--t-display-font,var(--font-clash))] font-bold text-[18px] text-[var(--t-text,#1A1A2E)] mb-0.5">{service.name}</p>
+        <p className="text-[12px] text-[var(--t-text,#1A1A2E)]/40">{formatDate(date)}</p>
       </div>
 
       {loading && (
         <div className="flex items-center justify-center py-14">
-          <div className="w-6 h-6 border-2 border-[#1A1A2E]/15 border-t-[#FF0064] rounded-full animate-spin" />
+          <div className="w-6 h-6 border-2 border-[var(--t-text,#1A1A2E)]/15 border-t-[var(--t-accent,#FF0064)] rounded-full animate-spin" />
         </div>
       )}
 
       {!loading && (error || slots.length === 0) && (
         <div className="text-center py-10">
-          <p className="text-[14px] font-semibold text-[#1A1A2E]/50 mb-1">{emptyMessage}</p>
-          <p className="text-[12px] text-[#1A1A2E]/30 mb-5">Try selecting a different date above.</p>
+          <p className="text-[14px] font-semibold text-[var(--t-text,#1A1A2E)]/50 mb-1">{emptyMessage}</p>
+          <p className="text-[12px] text-[var(--t-text,#1A1A2E)]/30 mb-5">Try selecting a different date above.</p>
           <button
             type="button"
             onClick={onBack}
-            className="text-[13px] font-semibold text-[#FF0064]"
+            className="text-[13px] font-semibold text-[var(--t-accent,#FF0064)]"
           >
             ← Choose another service
           </button>
@@ -95,7 +95,7 @@ export default function SlotsStep({ uid, date, service, onSlotSelect, onBack }: 
 
       {!loading && slots.length > 0 && (
         <>
-          <p className="text-[11px] font-semibold text-[#1A1A2E]/30 uppercase tracking-widest mb-3">
+          <p className="text-[11px] font-semibold text-[var(--t-text,#1A1A2E)]/30 uppercase tracking-widest mb-3">
             Available times
           </p>
           <div className="grid grid-cols-3 gap-2">
@@ -104,7 +104,7 @@ export default function SlotsStep({ uid, date, service, onSlotSelect, onBack }: 
                 key={slot}
                 type="button"
                 onClick={() => onSlotSelect(slot)}
-                className="py-3 rounded-xl border border-gray-200 text-[13px] font-semibold text-[#1A1A2E] hover:border-[#FF0064] hover:bg-[#FF0064]/5 hover:text-[#FF0064] transition-all active:scale-[0.97]"
+                className="py-3 rounded-[var(--t-radius,0.75rem)] border border-[var(--t-border,#e5e7eb)] text-[13px] font-semibold text-[var(--t-text,#1A1A2E)] hover:border-[var(--t-accent,#FF0064)] hover:bg-[var(--t-accent,#FF0064)]/5 hover:text-[var(--t-accent,#FF0064)] transition-all active:scale-[0.97]"
               >
                 {formatSlot(slot)}
               </button>

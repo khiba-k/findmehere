@@ -3,8 +3,17 @@ import {
   getPublicAvailability,
   getPublicServices,
 } from '@/lib/firebase/public.services';
-import HeroPage from '@/components/public/hero-page';
+import type { Template } from '@/types/user.types';
+import BuffayTemplate from '@/components/templates/buffay-template';
+import GellerTemplate from '@/components/templates/geller-template';
+import GreenTemplate from '@/components/templates/green-template';
 import NotFoundPage from '@/components/public/not-found-page';
+
+const TEMPLATE_COMPONENTS: Record<Template, typeof BuffayTemplate> = {
+  buffay: BuffayTemplate,
+  geller: GellerTemplate,
+  green: GreenTemplate,
+};
 
 export default async function SubdomainPage({
   params,
@@ -30,5 +39,7 @@ export default async function SubdomainPage({
   const safeAvailability = JSON.parse(JSON.stringify(availability));
   const safeServices = JSON.parse(JSON.stringify(services));
 
-  return <HeroPage user={safeUser} availability={safeAvailability} services={safeServices} />;
+  const PageTemplate = TEMPLATE_COMPONENTS[safeUser.template as Template] ?? BuffayTemplate;
+
+  return <PageTemplate user={safeUser} availability={safeAvailability} services={safeServices} />;
 }

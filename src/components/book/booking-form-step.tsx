@@ -93,7 +93,7 @@ export default function BookingFormStep({ user, service, date, slot, onConfirm, 
   }
 
   const inputClass =
-    'w-full border border-gray-200 rounded-xl px-3.5 py-3 text-[14px] text-[#1A1A2E] placeholder-[#1A1A2E]/25 focus:outline-none focus:border-[#FF0064] focus:ring-1 focus:ring-[#FF0064]';
+    'w-full border border-[var(--t-border,#e5e7eb)] rounded-[var(--t-radius,0.75rem)] px-3.5 py-3 text-[14px] text-[var(--t-text,#1A1A2E)] placeholder-[var(--t-text,#1A1A2E)]/25 focus:outline-none focus:border-[var(--t-accent,#FF0064)] focus:ring-1 focus:ring-[var(--t-accent,#FF0064)]';
 
   return (
     <div>
@@ -101,23 +101,23 @@ export default function BookingFormStep({ user, service, date, slot, onConfirm, 
       <button
         type="button"
         onClick={onBack}
-        className="flex items-center gap-1.5 text-[#1A1A2E]/40 text-[13px] mb-5 hover:text-[#1A1A2E]/70 transition-colors"
+        className="flex items-center gap-1.5 text-[var(--t-text,#1A1A2E)]/40 text-[13px] mb-5 hover:text-[var(--t-text,#1A1A2E)]/70 transition-colors"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         Back
       </button>
 
       {/* Booking summary */}
-      <div className="bg-[#E0F2FE]/50 rounded-2xl px-4 py-3.5 mb-6">
-        <p className="text-[13px] font-semibold text-[#1A1A2E] mb-0.5">{service.name}</p>
-        <p className="text-[12px] text-[#1A1A2E]/50">
+      <div className="bg-[var(--t-section-bg,#E0F2FE)]/50 rounded-[var(--t-radius,1rem)] px-4 py-3.5 mb-6">
+        <p className="text-[13px] font-semibold text-[var(--t-text,#1A1A2E)] mb-0.5">{service.name}</p>
+        <p className="text-[12px] text-[var(--t-text,#1A1A2E)]/50">
           {formatDate(date)} · {formatSlot(slot)} – {formatSlot(endTime)}
         </p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-3">
         <div>
-          <label className="block text-[11px] font-semibold text-[#1A1A2E]/40 uppercase tracking-wide mb-1.5">
+          <label className="block text-[11px] font-semibold text-[var(--t-text,#1A1A2E)]/40 uppercase tracking-wide mb-1.5">
             Full name
           </label>
           <input
@@ -131,7 +131,7 @@ export default function BookingFormStep({ user, service, date, slot, onConfirm, 
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-[#1A1A2E]/40 uppercase tracking-wide mb-1.5">
+          <label className="block text-[11px] font-semibold text-[var(--t-text,#1A1A2E)]/40 uppercase tracking-wide mb-1.5">
             Email
           </label>
           <input
@@ -145,7 +145,7 @@ export default function BookingFormStep({ user, service, date, slot, onConfirm, 
         </div>
 
         <div>
-          <label className="block text-[11px] font-semibold text-[#1A1A2E]/40 uppercase tracking-wide mb-1.5">
+          <label className="block text-[11px] font-semibold text-[var(--t-text,#1A1A2E)]/40 uppercase tracking-wide mb-1.5">
             Phone number
           </label>
           <PhoneInput
@@ -157,16 +157,16 @@ export default function BookingFormStep({ user, service, date, slot, onConfirm, 
               width: '100%',
               height: '48px',
               fontSize: '14px',
-              border: '1px solid #e5e7eb',
-              borderRadius: '0 12px 12px 0',
-              color: '#1A1A2E',
+              border: '1px solid var(--t-border, #e5e7eb)',
+              borderRadius: '0 var(--t-radius, 12px) var(--t-radius, 12px) 0',
+              color: 'var(--t-text, #1A1A2E)',
             }}
             countrySelectorStyleProps={{
               buttonStyle: {
                 height: '48px',
-                border: '1px solid #e5e7eb',
+                border: '1px solid var(--t-border, #e5e7eb)',
                 borderRight: 'none',
-                borderRadius: '12px 0 0 12px',
+                borderRadius: 'var(--t-radius, 12px) 0 0 var(--t-radius, 12px)',
                 backgroundColor: '#fff',
                 paddingLeft: '10px',
                 paddingRight: '8px',
@@ -178,10 +178,10 @@ export default function BookingFormStep({ user, service, date, slot, onConfirm, 
         {/* Meeting type selector — only shown when service supports both */}
         {service.meetingType === 'both' && (
           <div>
-            <label className="block text-[11px] font-semibold text-[#1A1A2E]/40 uppercase tracking-wide mb-1.5">
+            <label className="block text-[11px] font-semibold text-[var(--t-text,#1A1A2E)]/40 uppercase tracking-wide mb-1.5">
               How would you like to meet?
             </label>
-            <div className="flex rounded-xl border border-gray-200 overflow-hidden">
+            <div className="flex rounded-[var(--t-radius,0.75rem)] border border-[var(--t-border,#e5e7eb)] overflow-hidden">
               {(['inperson', 'virtual'] as BookingMeetingType[]).map(type => (
                 <button
                   key={type}
@@ -189,8 +189,8 @@ export default function BookingFormStep({ user, service, date, slot, onConfirm, 
                   onClick={() => setMeetingType(type)}
                   className={`flex-1 py-3 text-[13px] font-semibold transition-colors ${
                     meetingType === type
-                      ? 'bg-[#1A1A2E] text-white'
-                      : 'bg-white text-[#1A1A2E]/40 hover:bg-gray-50'
+                      ? 'bg-[var(--t-text,#1A1A2E)] text-white'
+                      : 'bg-white text-[var(--t-text,#1A1A2E)]/40 hover:bg-gray-50'
                   }`}
                 >
                   {type === 'inperson' ? 'In-person' : 'Virtual'}
@@ -207,7 +207,7 @@ export default function BookingFormStep({ user, service, date, slot, onConfirm, 
         <button
           type="submit"
           disabled={submitting}
-          className="w-full py-4 bg-[#FF0064] text-white text-[15px] font-bold rounded-2xl mt-2 disabled:opacity-50 transition-opacity active:scale-[0.99]"
+          className="w-full py-4 bg-[var(--t-accent,#FF0064)] text-[var(--t-accent-text,#fff)] text-[15px] font-bold rounded-[var(--t-radius,1rem)] mt-2 disabled:opacity-50 transition-opacity active:scale-[0.99]"
         >
           {submitting ? 'Sending request…' : 'Request Booking'}
         </button>
